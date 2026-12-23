@@ -32,13 +32,13 @@ KEY_SYMBOLS = (
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", required=True, type=Path, help="Local checkout of public xgrok-community")
+    parser.add_argument("--root", required=True, type=Path, help="Local checkout of public fgrok-community (formerly xgrok-community)")
     parser.add_argument("--tokenizer", choices=["o200k_base"], help="Optional local tiktoken count; first use may download public vocabulary")
     args = parser.parse_args()
     root = args.root.resolve()
     package = json.loads((root / "package.json").read_text(encoding="utf-8"))
-    if package.get("name") != "xgrok-community":
-        parser.error("--root must identify the XGrok Community checkout")
+    if package.get("name") not in {"fgrok-community", "xgrok-community"}:
+        parser.error("--root must identify the FGrok Community checkout")
     source = (root / "src").resolve()
     if not source.is_relative_to(root):
         parser.error("src must be inside the checkout")

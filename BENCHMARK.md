@@ -1,18 +1,18 @@
-# XGrok Community context-packing benchmark
+# FGrok Community context-packing benchmark
 
-This independent, local benchmark uses the actual public source of [xgrok-community](https://github.com/NguyenDVinhKhang/xgrok-community), not synthetic repeated strings. The input is every JavaScript file under its src/ directory. It does not execute XGrok, start a server, access a network, or send source to an AI provider.
+This independent, local benchmark uses the actual public source of [fgrok-community](https://github.com/NguyenDVinhKhang/fgrok-community) (formerly xgrok-community), not synthetic repeated strings. The input is every JavaScript file under its src/ directory. It does not execute XGrok, start a server, access a network, or send source to an AI provider.
 
 ## Reproduce
 
-From a ContextCompact Core checkout, with a local checkout of XGrok Community next to it (or choose a different input path):
+From a ContextCompact Core checkout, with a local checkout of FGrok Community next to it (or choose a different input path):
 
-    python -B -m benchmarks.benchmark_xgrok --root ../xgrok-community
+    python -B -m benchmarks.benchmark_xgrok --root ../fgrok-community
 
-Python 3.12+; no additional dependencies. Source sizes use UTF-8 text with normalized LF newlines, concatenated without filenames, separators, or prompt overhead. Output sizes include ContextCompact's own representation and query overhead. Process timing varies by machine. The script accepts the XGrok checkout path, and prints aggregate measurements rather than source snippets.
+The old local checkout folder name also works; pass its actual path. Python 3.12+; no additional dependencies. Source sizes use UTF-8 text with normalized LF newlines, concatenated without filenames, separators, or prompt overhead. Output sizes include ContextCompact's own representation and query overhead. Process timing varies by machine. The script accepts the XGrok checkout path, and prints aggregate measurements rather than source snippets.
 
 ## Observed result
 
-ContextCompact Core v0.1.0; XGrok Community v3.1.1 (public commit b98074838e6b9a79393c792ff8aff9b1841cee29).
+ContextCompact Core v0.1.0; FGrok Community v3.1.1 (published under the former XGrok name at commit b98074838e6b9a79393c792ff8aff9b1841cee29).
 
 22 JavaScript files; 10,173 lines; 210 extracted symbol spans, across all 22 files. The source manifest SHA-256 (sorted relative paths and SHA-256 of each on-disk file, joined by LF) is:
 
@@ -75,6 +75,6 @@ On the same 22 public JavaScript source files, an additional run using tiktoken 
 
 Reproduce with the optional tiktoken library installed:
 
-    python -B -m benchmarks.benchmark_xgrok --root ../xgrok-community --tokenizer o200k_base
+    python -B -m benchmarks.benchmark_xgrok --root ../fgrok-community --tokenizer o200k_base
 
 The first tokenizer use may download its public vocabulary; tokenization itself runs locally. Source code is not sent to any model API. The encoding is **not Anthropic's tokenizer**; these results do not measure Claude billing, accuracy, or net savings after retrieving omitted source lines. The payload is a lossy representation, not a lossless replacement.

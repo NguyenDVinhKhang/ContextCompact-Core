@@ -22,4 +22,4 @@ Run on non-sensitive project files only. Review the output before sharing it wit
 MIT. The license covers this extracted core only; it does not cover the parent project or unrelated dependencies.
 
 ## Reproducible benchmark
-See [the local benchmark on XGrok Community](BENCHMARK.md) for the measured byte reduction, extracted symbol coverage and a working API example. These are not model-token or community-adoption metrics.
+See [the local benchmark on FGrok Community](BENCHMARK.md) for the measured byte reduction, extracted symbol coverage and a working API example. These are not model-token or community-adoption metrics.
