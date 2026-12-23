@@ -36,3 +36,5 @@ MIT. The license covers this extracted core only; it does not cover the parent p
 See [the local benchmark on FGrok Community](BENCHMARK.md) for the measured byte reduction, extracted symbol coverage and a working API example. The report also contains a local tokenizer measurement; it does not establish Claude billing savings, task accuracy or community adoption.
 
 See [the live Antigravity read-only smoke test](ANTIGRAVITY_SMOKE.md) for one verified agent workflow.
+
+See the [paired full-source vs packed-context fidelity benchmark](FIDELITY-BENCHMARK.md) for 15 independently labelled tasks across Python, JavaScript and original Go/Rust/TypeScript/SQL fixtures, including retrieval costs and reported failures. This is a deterministic proxy, not a model A/B test.
