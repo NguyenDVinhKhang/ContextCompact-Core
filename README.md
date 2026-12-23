@@ -23,3 +23,5 @@ MIT. The license covers this extracted core only; it does not cover the parent p
 
 ## Reproducible benchmark
 See [the local benchmark on FGrok Community](BENCHMARK.md) for the measured byte reduction, extracted symbol coverage and a working API example. These are not model-token or community-adoption metrics.
+
+See [the live Antigravity read-only smoke test](ANTIGRAVITY_SMOKE.md) for one verified agent workflow.
