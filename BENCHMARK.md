@@ -32,7 +32,7 @@ IR and JSON both represent all 22 file records and all 210 extracted span record
 
 The compact formats are **lossy symbol summaries**, not equivalent substitutes for full source. Coverage means extracted file and span records were retained; it is not proof every code construct was parsed or that a coding assistant can correctly solve a task from the summary alone. A user or agent should retrieve the original lines when needed.
 
-These are **byte/character reductions, not measured token savings, API charges, model accuracy, or externally verified adoption**. No model-specific tokenizer was used in this run; savings depend on format, source, tokenizer and task.
+These are **byte/character reductions, not measured token savings, API charges, model accuracy, or externally verified adoption**. The original byte-only run did not use a tokenizer; see the separate local measurement below. Savings depend on format, source, tokenizer and task.
 
 ## Minimal library example
 
@@ -60,3 +60,21 @@ Python symbols are parsed using AST. The parser also has signature/heading/link
 heuristics for JavaScript/TypeScript, Go, Rust, Java/C#, C/C++, SQL, PowerShell
 and Markdown, plus extension recognition for JSON, TOML and YAML. The benchmark
 measures JavaScript source only; it is not an accuracy benchmark for all languages.
+
+## Optional local token count
+
+On the same 22 public JavaScript source files, an additional run using tiktoken 0.13.0 and OpenAI's o200k_base encoding measured:
+
+| Format | Tokens | Reduction vs raw source |
+|---|---:|---:|
+| Full source | 93,241 | 0% |
+| IR | 12,539 | 86.55% |
+| TOON | 4,426 | 95.25% |
+| Markdown | 20,202 | 78.33% |
+| JSON | 33,472 | 64.10% |
+
+Reproduce with the optional tiktoken library installed:
+
+    python -B -m benchmarks.benchmark_xgrok --root ../xgrok-community --tokenizer o200k_base
+
+The first tokenizer use may download its public vocabulary; tokenization itself runs locally. Source code is not sent to any model API. The encoding is **not Anthropic's tokenizer**; these results do not measure Claude billing, accuracy, or net savings after retrieving omitted source lines. The payload is a lossy representation, not a lossless replacement.

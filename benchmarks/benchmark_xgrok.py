@@ -4,7 +4,7 @@ Run from ContextCompact-Core:
   python -B -m benchmarks.benchmark_xgrok --root ../xgrok-community
 
 Reports aggregate sizes and structural coverage only; never prints source text.
-No API, network access, new dependency, or token-count estimate.
+No model API or source upload. Optional --tokenizer uses installed tiktoken; it may download public vocabulary once.
 """
 from __future__ import annotations
 
@@ -33,6 +33,7 @@ KEY_SYMBOLS = (
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path, help="Local checkout of public xgrok-community")
+    parser.add_argument("--tokenizer", choices=["o200k_base"], help="Optional local tiktoken count; first use may download public vocabulary")
     args = parser.parse_args()
     root = args.root.resolve()
     package = json.loads((root / "package.json").read_text(encoding="utf-8"))
@@ -57,6 +58,10 @@ def main() -> None:
     texts = {path: (root / path).read_text(encoding="utf-8") for path in files}
     raw = "".join(texts.values())
     raw_bytes = len(raw.encode("utf-8"))
+    encoding = None
+    if args.tokenizer:
+        import tiktoken
+        encoding = tiktoken.get_encoding(args.tokenizer)
     spans = [span for path in files for span in parse_file_content(path, texts[path]).spans]
     for span in spans:
         if not 1 <= span.startLine <= span.endLine <= len(texts[span.relPath].splitlines()):
@@ -75,6 +80,9 @@ def main() -> None:
         },
         "formats": {},
     }
+    if encoding:
+        result["tokenizer"] = encoding.name
+        result["baseline_tokens"] = len(encoding.encode(raw, disallowed_special=()))
     for mode in FORMATS:
         begin = time.perf_counter()
         proc = subprocess.run(
@@ -97,6 +105,10 @@ def main() -> None:
             "byte_reduction_percent": round(100 * (1 - packed_bytes / raw_bytes), 2),
             "process_wall_ms": round(elapsed_ms, 1),
         }
+        if encoding:
+            count = len(encoding.encode(output, disallowed_special=()))
+            stats["tokens"] = count
+            stats["token_reduction_percent"] = round(100 * (1 - count / result["baseline_tokens"]), 2)
         if mode == "ir":
             stats["file_rows"] = sum(row.startswith("@F|") for row in output.splitlines())
             stats["span_rows"] = sum(row.startswith("@S|") for row in output.splitlines())
