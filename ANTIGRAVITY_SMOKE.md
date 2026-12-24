@@ -55,3 +55,34 @@ end-to-end token savings, billing reductions, general semantic correctness,
 latency gains, or external community uptake. The reported 88.54% IR byte
 reduction is a local packaging benchmark, not the total tokens consumed by
 the Antigravity session. No model/token telemetry was accessed.
+
+## Optional MCP integration smoke test (2026-12-24)
+
+A later read-only trial used the stable official MCP Python SDK 1.30.0 on
+Python 3.12, with the three local STDIO tools registered temporarily in
+Antigravity/AGY Lab on Windows. The existing public-only FGrok fixture project
+was selected as the MCP root.
+
+The live agent execution trace showed `list_resources` (zero results) and three
+MCP tool calls against the explicit relative path `src/server/edge.js`:
+`inspect_file`, `pack_context`, and `compare_context`. The model was Gemini
+Helium High; the agent completed in 23 seconds. The response reported 15
+symbol ranges including XgrokEdgeServer lines 97:109, in agreement with the
+previous trial. `pack_context` and `compare_context` reported identical sizes:
+
+| Measurement | UTF-8 bytes |
+|---|---:|
+| Original file | 52,748 |
+| Redacted source representation (JSON with boundaries) | 55,792 |
+| Packed IR / selected payload | 3,196 |
+
+The selected IR payload was 94.27% smaller than the redacted source
+representation (not MCP wire bytes or tokens). No source fallback was needed.
+The live trace showed the explicit MCP calls, not built-in file reads or shell
+commands. The temporary server entry was removed afterward; the original
+client configuration was restored byte-for-byte.
+
+This single narrow trial validates interoperability and readable source
+references for that fixture, not general task accuracy, model token/billing
+savings, automatic compaction, performance across models, or Codex/Claude
+client interoperability.

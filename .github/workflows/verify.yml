@@ -27,3 +27,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -B -m unittest discover -s tests -v
       - run: python -B -m contextcompact examples/demo.py --query "Find path normalization" --format ir
+
+      - run: python -m pip install ".[mcp]"
+      - run: python -B -m unittest discover -s tests -v
