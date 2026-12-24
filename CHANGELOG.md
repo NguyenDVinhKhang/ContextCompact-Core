@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (development branch)
+## 0.2.0 (2026-12-24)
 
 - Add optional local STDIO MCP adapter (official Python SDK), separate from the dependency-free core.
 - Add `pack_context`, `inspect_file`, and `compare_context` for explicit project-relative source paths.
