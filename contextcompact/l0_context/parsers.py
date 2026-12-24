@@ -63,17 +63,17 @@ _GO_IMPORT_RE = re.compile(r'^\s*(?:import\s+)?(?:[A-Za-z_][A-Za-z0-9_]*\s+)?"([
 
 _RUST_SYMBOL_RE = re.compile(
     r"^\s*(?:pub(?:\([^)]+\))?\s+)?(?:(?:async|unsafe|const|extern)\s+)*"
-    r"(fn|struct|enum|trait|impl|type|union)\s+([A-Za-z_][A-Za-z0-9_<>:]*)"
+    r"(fn|struct|enum|trait|type|union|impl)(?:\s*<[^{};\r\n]+>)?\s+([A-Za-z_][A-Za-z0-9_<>:]*)"
 )
 _RUST_USE_RE = re.compile(r"^\s*(?:pub\s+)?(?:use|mod)\s+([A-Za-z0-9_::]+)")
 
-_CS_JAVA_MODIFIERS = r"(?:(?:public|private|protected|internal|static|abstract|sealed|final|virtual|override|async|partial|new|strictfp|synchronized|native|unsafe|extern|readonly|file)\s+)*"
+_CS_JAVA_MODIFIERS = r"(?:(?:public|private|protected|internal|static|abstract|sealed|final|virtual|override|async|partial|new|strictfp|synchronized|native|unsafe|extern|readonly|file|default)\s+)*"
 _CS_JAVA_SYMBOL_RE = re.compile(
     r"^\s*" + _CS_JAVA_MODIFIERS + r"(class|interface|struct|record|enum)\s+([A-Za-z_][A-Za-z0-9_]*)"
 )
 _CS_JAVA_METHOD_RE = re.compile(
     r"^\s*" + _CS_JAVA_MODIFIERS
-    + r"([A-Za-z_][\w.]*)(?:\s*<[^;\r\n]+>)?(?:\[\]|\?)*\s+([A-Za-z_][\w]*)\s*\("
+    + r"(?:<[^;\r\n]+>\s+)?([A-Za-z_][\w.]*)(?:\s*<[^;\r\n]+>)?(?:\[\]|\?)*\s+([A-Za-z_][\w]*)(?:\s*<[^;\r\n]+>)?\s*\("
 )
 _CS_JAVA_NON_TYPES = frozenset({
     "return", "throw", "new", "if", "while", "for", "foreach", "switch", "catch",
@@ -86,7 +86,7 @@ _CPP_SYMBOL_RE = re.compile(
     r"^\s*(?:template\s*<[^>]+>\s*)?(class|struct|enum(?:\s+class)?|namespace)\s+([A-Za-z_][A-Za-z0-9_]*)"
 )
 _CPP_FUNC_RE = re.compile(
-    r"^\s*(?:static\s+|inline\s+|virtual\s+|extern\s+)*[A-Za-z_][A-Za-z0-9_:*&<> ]+\s+([A-Za-z_][A-Za-z0-9_:~]*)\s*\([^;]*\)\s*(?:const\s*)?\{"
+    r"^\s*(?:static\s+|inline\s+|virtual\s+|extern\s+|constexpr\s+|consteval\s+)*[A-Za-z_][A-Za-z0-9_:*&<> ,\[\]]*\s+([A-Za-z_][A-Za-z0-9_:~]*)\s*\([^;]*\)\s*(?:(?:const|noexcept|override|final)\s+)*(?:->\s*[^;{}]+)?\s*\{"
 )
 _CPP_INCLUDE_RE = re.compile(r'^\s*#include\s+[<"]([^>"]+)[>"]')
 
@@ -266,6 +266,7 @@ def _parse_regex_code(
         if signature:
             candidates.append((idx, smap.starts[idx - 1] + offset, kind, signature, name))
 
+    pending_template: tuple[int, int, int, int] | None = None
     for idx, line in enumerate(lines, start=1):
         masked = masked_lines[idx - 1]
         visible = uncommented_lines[idx - 1]
@@ -308,13 +309,43 @@ def _parse_regex_code(
             im = _CPP_INCLUDE_RE.match(visible)
             if im and masked.lstrip().startswith("#include"):
                 imports.append(im.group(1))
-            match = _CPP_SYMBOL_RE.match(masked)
-            if match:
-                append(idx, match.group(1), line, masked)
+            declaration_text = masked
+            prefix = pending_template
+            template = re.match(r"^\s*template\s*<", masked) if language == "cpp" else None
+            if template:
+                off = smap.starts[idx - 1] + len(masked) - len(masked.lstrip())
+                opening = smap.starts[idx - 1] + template.end() - 1
+                close = smap.pair(opening, "<", ">", smap.header_limit(off))
+                if close is not None:
+                    prefix = (idx, off, smap.line(close), close)
+                    pending_template = prefix
+                    if smap.line(close) > idx:
+                        continue
+                    declaration_text = view.code[close + 1:smap.line_end(close)]
+            elif prefix and idx < prefix[2]:
+                continue
+            elif prefix and idx == prefix[2]:
+                # Last physical line of a multi-line template prefix: verify
+                # there is a declaration after the closing angle bracket.
+                close = prefix[3]
+                declaration_text = view.code[close + 1:smap.line_end(close)] if close >= 0 else ""
+            if not declaration_text.strip():
+                continue
+            match = _CPP_SYMBOL_RE.match(declaration_text)
+            fm = _CPP_FUNC_RE.match(declaration_text) if not match else None
+            if match or fm:
+                kind = match.group(1) if match else "function"
+                if prefix:
+                    row, off, _, _ = prefix
+                    signature = smap.signature(off, smap.line_end(smap.starts[idx - 1]))
+                    candidates.append((row, off, kind, signature, None))
+                else:
+                    append(idx, kind, line, masked)
+                pending_template = None
             else:
-                fm = _CPP_FUNC_RE.match(masked)
-                if fm:
-                    append(idx, "function", line, masked)
+                # A nondeclaration cancels a pending prefix; do not attach a
+                # template header to an unrelated later symbol.
+                pending_template = None
         elif language == "powershell":
             for pm in _PS1_IMPORT_RE.finditer(visible):
                 if not masked[pm.start():pm.start() + 1].strip():
@@ -324,7 +355,7 @@ def _parse_regex_code(
                     imports.append(imp)
             match = _PS1_SYMBOL_RE.match(masked)
             if match:
-                append(idx, match.group(1).lower(), line, masked)
+                append(idx, match.group(1).lower(), line, masked, match.group(2))
 
     # Multiline DDL retains the CREATE line as the declaration start.
     if language == "sql":
@@ -381,6 +412,31 @@ def _parse_regex_code(
                     continue
                 end_offset = smap.line_end(close_params)
                 declarations.append(Declaration(row, "method", smap.signature(off, end_offset), smap.line(close_params)))
+
+    # PowerShell class methods have a return type in brackets (or are
+    # constructors named after the class). Restrict to direct class members.
+    if language == "powershell":
+        member = re.compile(r"(?i)^\s*(?:(?:static|hidden)\s+)*(?:\[([^\]\r\n]+)\]\s*)?([A-Za-z_][\w-]*)\s*\(")
+        for i, (start, offset, kind, sig, name) in enumerate(candidates):
+            if kind != "class" or not name:
+                continue
+            limit = candidates[i + 1][1] if i + 1 < len(candidates) else len(source)
+            opener = smap.body_open(offset, limit)
+            if opener is None or opener not in smap.pairs:
+                continue
+            closer = smap.pairs[opener]
+            depth = smap.depth(opener + 1)
+            for row in range(smap.line(opener) + 1, smap.line(closer) + 1):
+                match = member.match(masked_lines[row - 1])
+                if not match or (not match.group(1) and match.group(2).casefold() != name.casefold()):
+                    continue
+                off = smap.starts[row - 1] + match.start(2)
+                if smap.depth(off) != depth:
+                    continue
+                body = smap.body_open(off, closer)
+                end = smap.extent(body)
+                if end is not None:
+                    declarations.append(Declaration(row, "method", lines[row - 1].strip()[:160], end))
 
     # A constructor without an explicit return type is a method only when
     # it names its enclosing Java/C# type and occurs directly in that body.

@@ -80,6 +80,22 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(metrics["input_bytes"], 2 * MAX_FILE_BYTES)
         with self.assertRaises(ContextAccessError):
             self.tools.compare_context(["one.txt", "two.txt", "three.txt"])
+    def test_selected_payload_cap(self):
+        # Large distinct snippets make both source and the packed IR exceed
+        # the output cap while remaining below the file/span input bounds.
+        body = "".join(f"def f_{i}():\n    # {'x' * 250}\n    return {i}\n" for i in range(3000))
+        (self.root / "large.py").write_text(body, encoding="utf-8")
+        with self.assertRaisesRegex(ContextAccessError, "output exceeds"):
+            self.tools.pack_context(["large.py"], format="json")
+
+    def test_query_canary_redaction_and_nul_rejection(self):
+        canary = "synthetic-query-canary-789"
+        result = self.tools.pack_context(["demo.py"], query=f"password: {canary}")
+        self.assertNotIn(canary, json.dumps(result))
+        self.assertGreater(result["redaction_count"], 0)
+        with self.assertRaises(ContextAccessError):
+            self.tools.pack_context(["demo.py"], query="x\0y")
+
     def test_redaction(self):
         synthetic = "synthetic-test-password-12345"
         (self.root / "demo.py").write_text('PASSWORD="' + synthetic + '"\n', encoding="utf-8")

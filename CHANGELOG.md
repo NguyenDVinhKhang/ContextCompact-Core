@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 (development)
+
+- Preserve source offsets while masking comments and common string, template and regex literals before declaration indexing.
+- Improve declaration recognition and balanced spans across Python, JS/TS, Go, Rust, SQL, Java, C#, C++ and PowerShell without extra dependencies.
+- Add labeled multilingual parser regression fixtures and MCP output cap and query redaction tests.
+- Keep indexing heuristic, not a full syntax/semantic parser; review source before acting.
+
 ## 0.2.0 (2026-12-24)
 
 - Add optional local STDIO MCP adapter (official Python SDK), separate from the dependency-free core.

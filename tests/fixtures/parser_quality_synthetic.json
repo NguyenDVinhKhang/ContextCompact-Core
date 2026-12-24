@@ -1,0 +1,2197 @@
+{
+  "description": "Independent synthetic fixture labels frozen before first candidate score; used as development regression after family diagnostics. Repeated variants grouped by syntax family. No external repository source or local paths.",
+  "files": [
+    {
+      "path": "python/decorator_01.py",
+      "family": "decorator",
+      "sha256": "ce4df541acb613bd337757961816439850a2c4bde47b8ffe43d7e942e159cb2d",
+      "source": "from functools import cache\n@cache\ndef bench_decorator_1(value: int) -> int:\n    return value + 101\n",
+      "expected": [
+        {
+          "name": "bench_decorator_1",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 101",
+          "query": "bench_decorator_1"
+        }
+      ]
+    },
+    {
+      "path": "python/decorator_02.py",
+      "family": "decorator",
+      "sha256": "fb0edd4453c4133ffcd0815d6922e638786637466fa6f989c5a6c3b7dfe77b3b",
+      "source": "from functools import cache\n@cache\n\ndef bench_decorator_2(value: int) -> int:\n    return value + 102\n",
+      "expected": [
+        {
+          "name": "bench_decorator_2",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + 102",
+          "query": "bench_decorator_2"
+        }
+      ]
+    },
+    {
+      "path": "python/decorator_03.py",
+      "family": "decorator",
+      "sha256": "a2760ea03f2e9c50f2fa402e4a26ecd49f3e01534f8f499c92914d855a291819",
+      "source": "from functools import cache\n@cache\n# def phantom(value):\n#     return 0\ndef bench_decorator_3(value: int) -> int:\n    return value + 103\n",
+      "expected": [
+        {
+          "name": "bench_decorator_3",
+          "start_line": 5,
+          "evidence_line": 6,
+          "evidence_text": "return value + 103",
+          "query": "bench_decorator_3"
+        }
+      ]
+    },
+    {
+      "path": "python/decorator_04.py",
+      "family": "decorator",
+      "sha256": "346f7f765d7e59f3413ebcb7a36096e178d54bbaa0fb7fd75b1712b2a463cb93",
+      "source": "from functools import cache\r\n@cache\r\n# chú thích\r\n\r\ndef bench_decorator_4(value: int) -> int:\r\n    return value + 104\r\n",
+      "expected": [
+        {
+          "name": "bench_decorator_4",
+          "start_line": 5,
+          "evidence_line": 6,
+          "evidence_text": "return value + 104",
+          "query": "bench_decorator_4"
+        }
+      ]
+    },
+    {
+      "path": "python/async_multiline_01.py",
+      "family": "async_multiline",
+      "sha256": "8975ef81b54eff97395e6ae35271fa5df0665332a3ea0baeb084f579fc384c22",
+      "source": "async def bench_async_multiline_1(\n    value: int,\n) -> int:\n    return value + 101\n",
+      "expected": [
+        {
+          "name": "bench_async_multiline_1",
+          "start_line": 1,
+          "evidence_line": 4,
+          "evidence_text": "return value + 101",
+          "query": "bench_async_multiline_1"
+        }
+      ]
+    },
+    {
+      "path": "python/async_multiline_02.py",
+      "family": "async_multiline",
+      "sha256": "5326432146342f09713aa1ec40ac7e3265ee32e4a27868b2b3e5a19e561d2f45",
+      "source": "\nasync def bench_async_multiline_2(\n    value: int,\n) -> int:\n    return value + 102\n",
+      "expected": [
+        {
+          "name": "bench_async_multiline_2",
+          "start_line": 2,
+          "evidence_line": 5,
+          "evidence_text": "return value + 102",
+          "query": "bench_async_multiline_2"
+        }
+      ]
+    },
+    {
+      "path": "python/async_multiline_03.py",
+      "family": "async_multiline",
+      "sha256": "1bd8794984802b5cb809c7cfbc202379c070cb031125c941b05074cddb6289d6",
+      "source": "# def phantom(value):\n#     return 0\nasync def bench_async_multiline_3(\n    value: int,\n) -> int:\n    return value + 103\n",
+      "expected": [
+        {
+          "name": "bench_async_multiline_3",
+          "start_line": 3,
+          "evidence_line": 6,
+          "evidence_text": "return value + 103",
+          "query": "bench_async_multiline_3"
+        }
+      ]
+    },
+    {
+      "path": "python/async_multiline_04.py",
+      "family": "async_multiline",
+      "sha256": "b6a0254cc1a85b0aa59cbdbf2a660ef7f135259109906f2dff29b72ecea4600d",
+      "source": "# chú thích\r\n\r\nasync def bench_async_multiline_4(\r\n    value: int,\r\n) -> int:\r\n    return value + 104\r\n",
+      "expected": [
+        {
+          "name": "bench_async_multiline_4",
+          "start_line": 3,
+          "evidence_line": 6,
+          "evidence_text": "return value + 104",
+          "query": "bench_async_multiline_4"
+        }
+      ]
+    },
+    {
+      "path": "python/class_method_01.py",
+      "family": "class_method",
+      "sha256": "75dd6adfd60e23ca4c7b668e1dee09c2919d5998a3be1a113a7834efcc57a941",
+      "source": "class bench_class_method_1Container:\n    def bench_class_method_1(self, value: int) -> int:\n        return value + 101\n",
+      "expected": [
+        {
+          "name": "bench_class_method_1Container",
+          "start_line": 1,
+          "evidence_line": 3,
+          "evidence_text": "return value + 101",
+          "query": "bench_class_method_1Container"
+        },
+        {
+          "name": "bench_class_method_1",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + 101",
+          "query": "bench_class_method_1"
+        }
+      ]
+    },
+    {
+      "path": "python/class_method_02.py",
+      "family": "class_method",
+      "sha256": "ba1ff96ddb5c8b8f3dbc5129df6e200d2230a0849c5f318103e084e3d582eb78",
+      "source": "\nclass bench_class_method_2Container:\n    def bench_class_method_2(self, value: int) -> int:\n        return value + 102\n",
+      "expected": [
+        {
+          "name": "bench_class_method_2Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return value + 102",
+          "query": "bench_class_method_2Container"
+        },
+        {
+          "name": "bench_class_method_2",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 102",
+          "query": "bench_class_method_2"
+        }
+      ]
+    },
+    {
+      "path": "python/class_method_03.py",
+      "family": "class_method",
+      "sha256": "e6f77cba7dd61f7169a31d3017e6b7c5b1ca65cc07f61503152ba502e057b2d6",
+      "source": "# def phantom(value):\n#     return 0\nclass bench_class_method_3Container:\n    def bench_class_method_3(self, value: int) -> int:\n        return value + 103\n",
+      "expected": [
+        {
+          "name": "bench_class_method_3Container",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "return value + 103",
+          "query": "bench_class_method_3Container"
+        },
+        {
+          "name": "bench_class_method_3",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + 103",
+          "query": "bench_class_method_3"
+        }
+      ]
+    },
+    {
+      "path": "python/class_method_04.py",
+      "family": "class_method",
+      "sha256": "bbcda31c070cb049a2fd469ddaaba219d0ec461250a27b55955227a4ba531e75",
+      "source": "# chú thích\r\n\r\nclass bench_class_method_4Container:\r\n    def bench_class_method_4(self, value: int) -> int:\r\n        return value + 104\r\n",
+      "expected": [
+        {
+          "name": "bench_class_method_4Container",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "return value + 104",
+          "query": "bench_class_method_4Container"
+        },
+        {
+          "name": "bench_class_method_4",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + 104",
+          "query": "bench_class_method_4"
+        }
+      ]
+    },
+    {
+      "path": "python/nested_method_01.py",
+      "family": "nested_method",
+      "sha256": "c5c4f98952ba27765289f905c58813e1fe9b51f4a1525a7fef2e4df5d5914e4c",
+      "source": "class bench_nested_method_1Outer:\n    class bench_nested_method_1Inner:\n        def bench_nested_method_1(self, value):\n            return value + 101\n",
+      "expected": [
+        {
+          "name": "bench_nested_method_1Outer",
+          "start_line": 1,
+          "evidence_line": 4,
+          "evidence_text": "return value + 101",
+          "query": "bench_nested_method_1Outer"
+        },
+        {
+          "name": "bench_nested_method_1Inner",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return value + 101",
+          "query": "bench_nested_method_1Inner"
+        },
+        {
+          "name": "bench_nested_method_1",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 101",
+          "query": "bench_nested_method_1"
+        }
+      ]
+    },
+    {
+      "path": "python/nested_method_02.py",
+      "family": "nested_method",
+      "sha256": "92ed306c6e8af374521bb28a1e1057c508f009b9cc1e36551cbb87e78a97610c",
+      "source": "\nclass bench_nested_method_2Outer:\n    class bench_nested_method_2Inner:\n        def bench_nested_method_2(self, value):\n            return value + 102\n",
+      "expected": [
+        {
+          "name": "bench_nested_method_2Outer",
+          "start_line": 2,
+          "evidence_line": 5,
+          "evidence_text": "return value + 102",
+          "query": "bench_nested_method_2Outer"
+        },
+        {
+          "name": "bench_nested_method_2Inner",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "return value + 102",
+          "query": "bench_nested_method_2Inner"
+        },
+        {
+          "name": "bench_nested_method_2",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + 102",
+          "query": "bench_nested_method_2"
+        }
+      ]
+    },
+    {
+      "path": "python/nested_method_03.py",
+      "family": "nested_method",
+      "sha256": "c6e0f00e5e31eea611ad120e4af300f0426dabe4d45700f076ca2d16d6ab5fd7",
+      "source": "# def phantom(value):\n#     return 0\nclass bench_nested_method_3Outer:\n    class bench_nested_method_3Inner:\n        def bench_nested_method_3(self, value):\n            return value + 103\n",
+      "expected": [
+        {
+          "name": "bench_nested_method_3Outer",
+          "start_line": 3,
+          "evidence_line": 6,
+          "evidence_text": "return value + 103",
+          "query": "bench_nested_method_3Outer"
+        },
+        {
+          "name": "bench_nested_method_3Inner",
+          "start_line": 4,
+          "evidence_line": 6,
+          "evidence_text": "return value + 103",
+          "query": "bench_nested_method_3Inner"
+        },
+        {
+          "name": "bench_nested_method_3",
+          "start_line": 5,
+          "evidence_line": 6,
+          "evidence_text": "return value + 103",
+          "query": "bench_nested_method_3"
+        }
+      ]
+    },
+    {
+      "path": "python/nested_method_04.py",
+      "family": "nested_method",
+      "sha256": "c1e749b98b18ee6bc7ed4e62db13543e8891ecb7c9ec0fc3a78b5501899060cd",
+      "source": "# chú thích\r\n\r\nclass bench_nested_method_4Outer:\r\n    class bench_nested_method_4Inner:\r\n        def bench_nested_method_4(self, value):\r\n            return value + 104\r\n",
+      "expected": [
+        {
+          "name": "bench_nested_method_4Outer",
+          "start_line": 3,
+          "evidence_line": 6,
+          "evidence_text": "return value + 104",
+          "query": "bench_nested_method_4Outer"
+        },
+        {
+          "name": "bench_nested_method_4Inner",
+          "start_line": 4,
+          "evidence_line": 6,
+          "evidence_text": "return value + 104",
+          "query": "bench_nested_method_4Inner"
+        },
+        {
+          "name": "bench_nested_method_4",
+          "start_line": 5,
+          "evidence_line": 6,
+          "evidence_text": "return value + 104",
+          "query": "bench_nested_method_4"
+        }
+      ]
+    },
+    {
+      "path": "python/function_keywordonly_01.py",
+      "family": "function_keywordonly",
+      "sha256": "2020d628240acd3a767cb7ce66d463f6e31b702c98f0f2e326da5ecc48dda844",
+      "source": "def bench_function_keywordonly_1(value, *, offset=0):\n    return value + offset + 101\n",
+      "expected": [
+        {
+          "name": "bench_function_keywordonly_1",
+          "start_line": 1,
+          "evidence_line": 2,
+          "evidence_text": "return value + offset + 101",
+          "query": "bench_function_keywordonly_1"
+        }
+      ]
+    },
+    {
+      "path": "python/function_keywordonly_02.py",
+      "family": "function_keywordonly",
+      "sha256": "022fb0e7c724b29c1ec6fad61fbafbe3063af4e47f5cb294b9332583806afe14",
+      "source": "\ndef bench_function_keywordonly_2(value, *, offset=0):\n    return value + offset + 102\n",
+      "expected": [
+        {
+          "name": "bench_function_keywordonly_2",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + offset + 102",
+          "query": "bench_function_keywordonly_2"
+        }
+      ]
+    },
+    {
+      "path": "python/function_keywordonly_03.py",
+      "family": "function_keywordonly",
+      "sha256": "6e9116827ab036afb7adc3850d024ff1ccf1d1d887d4fe780686a80f091ee120",
+      "source": "# def phantom(value):\n#     return 0\ndef bench_function_keywordonly_3(value, *, offset=0):\n    return value + offset + 103\n",
+      "expected": [
+        {
+          "name": "bench_function_keywordonly_3",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + offset + 103",
+          "query": "bench_function_keywordonly_3"
+        }
+      ]
+    },
+    {
+      "path": "python/function_keywordonly_04.py",
+      "family": "function_keywordonly",
+      "sha256": "156127e1a5426c9e1cef83a48029d3f2bf1f1d6b66adc1d53e247b7f99a5aa19",
+      "source": "# chú thích\r\n\r\ndef bench_function_keywordonly_4(value, *, offset=0):\r\n    return value + offset + 104\r\n",
+      "expected": [
+        {
+          "name": "bench_function_keywordonly_4",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + offset + 104",
+          "query": "bench_function_keywordonly_4"
+        }
+      ]
+    },
+    {
+      "path": "python/negative_comment_1.py",
+      "family": "comment_negative",
+      "sha256": "ba5ddba74dc0deea0fcf59934134e0d09a264fc0ee543d0ce68adc0651a3108b",
+      "source": "# def phantom(value):\n#     return 0\n",
+      "expected": []
+    },
+    {
+      "path": "python/negative_comment_2.py",
+      "family": "comment_negative",
+      "sha256": "245eac90f2bcb3c3ad12aebbe363fddfd88c61c632cdc5f0e4223bfd65c10a02",
+      "source": "# def phantom(value):\n#     return 0\n# def phantom(value):\n#     return 0\n",
+      "expected": []
+    },
+    {
+      "path": "typescript/generic_function_01.ts",
+      "family": "generic_function",
+      "sha256": "c6876ccc95c38c367b3db4a8b9b9c0985b5025a5bd451222743e606622c06633",
+      "source": "export function bench_generic_function_1<T extends number>(value: T): number {\n  return value + 101;\n}\n",
+      "expected": [
+        {
+          "name": "bench_generic_function_1",
+          "start_line": 1,
+          "evidence_line": 2,
+          "evidence_text": "return value + 101;",
+          "query": "bench_generic_function_1"
+        }
+      ]
+    },
+    {
+      "path": "typescript/generic_function_02.ts",
+      "family": "generic_function",
+      "sha256": "e6bcfdcf6133f1eba358c1fef9f9a4a44899dbb9c43d165c96468a7d7342cc27",
+      "source": "\nexport function bench_generic_function_2<T extends number>(value: T): number {\n  return value + 102;\n}\n",
+      "expected": [
+        {
+          "name": "bench_generic_function_2",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + 102;",
+          "query": "bench_generic_function_2"
+        }
+      ]
+    },
+    {
+      "path": "typescript/generic_function_03.ts",
+      "family": "generic_function",
+      "sha256": "57059ba141547c861f439242f7a1b07fe7161e0140cf50e327278c6321794ec2",
+      "source": "/* export function phantom(value: number) {} */\nexport function bench_generic_function_3<T extends number>(value: T): number {\n  return value + 103;\n}\n",
+      "expected": [
+        {
+          "name": "bench_generic_function_3",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + 103;",
+          "query": "bench_generic_function_3"
+        }
+      ]
+    },
+    {
+      "path": "typescript/generic_function_04.ts",
+      "family": "generic_function",
+      "sha256": "3b2cf50b451266b4fac1f588d1c6f6fd80eb879b9c9445cb66d8d2070c3134b6",
+      "source": "// chú thích\r\n\r\nexport function bench_generic_function_4<T extends number>(value: T): number {\r\n  return value + 104;\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_generic_function_4",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 104;",
+          "query": "bench_generic_function_4"
+        }
+      ]
+    },
+    {
+      "path": "typescript/generic_arrow_01.ts",
+      "family": "generic_arrow",
+      "sha256": "288fcf69b15e6250df01ddf4f1f9468ec56b2d3c50a36862bb2c18c6e0dd8565",
+      "source": "export const bench_generic_arrow_1 = <T extends number>(\n  value: T,\n): number => value + 101;\n",
+      "expected": [
+        {
+          "name": "bench_generic_arrow_1",
+          "start_line": 1,
+          "evidence_line": 3,
+          "evidence_text": "): number => value + 101;",
+          "query": "bench_generic_arrow_1"
+        }
+      ]
+    },
+    {
+      "path": "typescript/generic_arrow_02.ts",
+      "family": "generic_arrow",
+      "sha256": "08e7977cc48d818e78519f80ab831c2bae85d2819fba31478b1bd2c6753a9728",
+      "source": "\nexport const bench_generic_arrow_2 = <T extends number>(\n  value: T,\n): number => value + 102;\n",
+      "expected": [
+        {
+          "name": "bench_generic_arrow_2",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "): number => value + 102;",
+          "query": "bench_generic_arrow_2"
+        }
+      ]
+    },
+    {
+      "path": "typescript/generic_arrow_03.ts",
+      "family": "generic_arrow",
+      "sha256": "95871050bcbbfe6acfa831256c14cfe4e13289667833264a0a4870541a206b64",
+      "source": "/* export function phantom(value: number) {} */\nexport const bench_generic_arrow_3 = <T extends number>(\n  value: T,\n): number => value + 103;\n",
+      "expected": [
+        {
+          "name": "bench_generic_arrow_3",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "): number => value + 103;",
+          "query": "bench_generic_arrow_3"
+        }
+      ]
+    },
+    {
+      "path": "typescript/generic_arrow_04.ts",
+      "family": "generic_arrow",
+      "sha256": "42b76b67b20593125c5b4377aa4682c89b470c44acd6aa31ae7e6c9d871fa099",
+      "source": "// chú thích\r\n\r\nexport const bench_generic_arrow_4 = <T extends number>(\r\n  value: T,\r\n): number => value + 104;\r\n",
+      "expected": [
+        {
+          "name": "bench_generic_arrow_4",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "): number => value + 104;",
+          "query": "bench_generic_arrow_4"
+        }
+      ]
+    },
+    {
+      "path": "typescript/static_method_01.ts",
+      "family": "static_method",
+      "sha256": "bf0d3062ba5b8d3ad1946e1f97816de4bc1be117e429cf33416588c4cc7d97a5",
+      "source": "export class bench_static_method_1Container {\n  static bench_static_method_1(value: number): number {\n    return value + 101;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_static_method_1Container",
+          "start_line": 1,
+          "evidence_line": 3,
+          "evidence_text": "return value + 101;",
+          "query": "bench_static_method_1Container"
+        },
+        {
+          "name": "bench_static_method_1",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + 101;",
+          "query": "bench_static_method_1"
+        }
+      ]
+    },
+    {
+      "path": "typescript/static_method_02.ts",
+      "family": "static_method",
+      "sha256": "28499169f2028c5bb5fa8c772999c3648be9c757a09def026cdb24c1c459eaf4",
+      "source": "\nexport class bench_static_method_2Container {\n  static bench_static_method_2(value: number): number {\n    return value + 102;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_static_method_2Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return value + 102;",
+          "query": "bench_static_method_2Container"
+        },
+        {
+          "name": "bench_static_method_2",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 102;",
+          "query": "bench_static_method_2"
+        }
+      ]
+    },
+    {
+      "path": "typescript/static_method_03.ts",
+      "family": "static_method",
+      "sha256": "5f3613d2d5e7c5d2d4d8e65bbef6d6ee55a30ee727ce783e039934a01a5a2297",
+      "source": "/* export function phantom(value: number) {} */\nexport class bench_static_method_3Container {\n  static bench_static_method_3(value: number): number {\n    return value + 103;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_static_method_3Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return value + 103;",
+          "query": "bench_static_method_3Container"
+        },
+        {
+          "name": "bench_static_method_3",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 103;",
+          "query": "bench_static_method_3"
+        }
+      ]
+    },
+    {
+      "path": "typescript/static_method_04.ts",
+      "family": "static_method",
+      "sha256": "28e4e7f9cc1c5a5a85d23aae74f452c20eebfb81deb691a146aaf87e9e76813a",
+      "source": "// chú thích\r\n\r\nexport class bench_static_method_4Container {\r\n  static bench_static_method_4(value: number): number {\r\n    return value + 104;\r\n  }\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_static_method_4Container",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "return value + 104;",
+          "query": "bench_static_method_4Container"
+        },
+        {
+          "name": "bench_static_method_4",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + 104;",
+          "query": "bench_static_method_4"
+        }
+      ]
+    },
+    {
+      "path": "typescript/interface_method_01.ts",
+      "family": "interface_method",
+      "sha256": "93382c4a3162acee7a55b8f4ac58610ecf7c5c66e4e5f19dc4205fec9b1cd535",
+      "source": "export interface bench_interface_method_1Contract {\n  bench_interface_method_1(value: number): number;\n}\n",
+      "expected": [
+        {
+          "name": "bench_interface_method_1Contract",
+          "start_line": 1,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_interface_method_1Contract"
+        },
+        {
+          "name": "bench_interface_method_1",
+          "start_line": 2,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_interface_method_1"
+        }
+      ]
+    },
+    {
+      "path": "typescript/interface_method_02.ts",
+      "family": "interface_method",
+      "sha256": "9031bd384208ae4b2244aade010938bf15e8c70a2b9a4d9f6c5ccf807f1a6116",
+      "source": "\nexport interface bench_interface_method_2Contract {\n  bench_interface_method_2(value: number): number;\n}\n",
+      "expected": [
+        {
+          "name": "bench_interface_method_2Contract",
+          "start_line": 2,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_interface_method_2Contract"
+        },
+        {
+          "name": "bench_interface_method_2",
+          "start_line": 3,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_interface_method_2"
+        }
+      ]
+    },
+    {
+      "path": "typescript/interface_method_03.ts",
+      "family": "interface_method",
+      "sha256": "63a6f3be261d3d370248508b5d78310f61b81c17bca8201d66cb8c2ab8c30788",
+      "source": "/* export function phantom(value: number) {} */\nexport interface bench_interface_method_3Contract {\n  bench_interface_method_3(value: number): number;\n}\n",
+      "expected": [
+        {
+          "name": "bench_interface_method_3Contract",
+          "start_line": 2,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_interface_method_3Contract"
+        },
+        {
+          "name": "bench_interface_method_3",
+          "start_line": 3,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_interface_method_3"
+        }
+      ]
+    },
+    {
+      "path": "typescript/interface_method_04.ts",
+      "family": "interface_method",
+      "sha256": "c3448a5d749d4963e716c1fd7a5c2a5cbbab308a53c7b428feb9d6917cff7400",
+      "source": "// chú thích\r\n\r\nexport interface bench_interface_method_4Contract {\r\n  bench_interface_method_4(value: number): number;\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_interface_method_4Contract",
+          "start_line": 3,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_interface_method_4Contract"
+        },
+        {
+          "name": "bench_interface_method_4",
+          "start_line": 4,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_interface_method_4"
+        }
+      ]
+    },
+    {
+      "path": "typescript/async_method_01.ts",
+      "family": "async_method",
+      "sha256": "b30f8444df6f286d5804c59a35d46a48936aa3829c95801bf9e73aa7e3ffb57f",
+      "source": "export class bench_async_method_1Container {\n  async bench_async_method_1(value: number): Promise<number> {\n    return value + 101;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_method_1Container",
+          "start_line": 1,
+          "evidence_line": 3,
+          "evidence_text": "return value + 101;",
+          "query": "bench_async_method_1Container"
+        },
+        {
+          "name": "bench_async_method_1",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + 101;",
+          "query": "bench_async_method_1"
+        }
+      ]
+    },
+    {
+      "path": "typescript/async_method_02.ts",
+      "family": "async_method",
+      "sha256": "754b4c68919639879deb17ce2cacd909b7202d1a32d898f5fcab456c15e20646",
+      "source": "\nexport class bench_async_method_2Container {\n  async bench_async_method_2(value: number): Promise<number> {\n    return value + 102;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_method_2Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return value + 102;",
+          "query": "bench_async_method_2Container"
+        },
+        {
+          "name": "bench_async_method_2",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 102;",
+          "query": "bench_async_method_2"
+        }
+      ]
+    },
+    {
+      "path": "typescript/async_method_03.ts",
+      "family": "async_method",
+      "sha256": "ec19e50f5c2e66c40f5e6c2c624cec90756337331099bc82b9bc68fbe6f71569",
+      "source": "/* export function phantom(value: number) {} */\nexport class bench_async_method_3Container {\n  async bench_async_method_3(value: number): Promise<number> {\n    return value + 103;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_method_3Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return value + 103;",
+          "query": "bench_async_method_3Container"
+        },
+        {
+          "name": "bench_async_method_3",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 103;",
+          "query": "bench_async_method_3"
+        }
+      ]
+    },
+    {
+      "path": "typescript/async_method_04.ts",
+      "family": "async_method",
+      "sha256": "d701ad117a9e165294da4098f8f0edb2aa1aca080e307be51ad2d9aabca94e24",
+      "source": "// chú thích\r\n\r\nexport class bench_async_method_4Container {\r\n  async bench_async_method_4(value: number): Promise<number> {\r\n    return value + 104;\r\n  }\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_async_method_4Container",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "return value + 104;",
+          "query": "bench_async_method_4Container"
+        },
+        {
+          "name": "bench_async_method_4",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + 104;",
+          "query": "bench_async_method_4"
+        }
+      ]
+    },
+    {
+      "path": "typescript/negative_comment_1.ts",
+      "family": "comment_negative",
+      "sha256": "3717fcb00b9f4e54330e38425e529dc61efcd01f314482585b1f9e43113f7dcb",
+      "source": "/* export function phantom(value: number) {} */\n",
+      "expected": []
+    },
+    {
+      "path": "typescript/negative_comment_2.ts",
+      "family": "comment_negative",
+      "sha256": "624df2fd599c4be6e252585539d80279da66f225d2eb28a1701a0e77752ee1a6",
+      "source": "/* export function phantom(value: number) {} */\n/* export function phantom(value: number) {} */\n",
+      "expected": []
+    },
+    {
+      "path": "javascript/exported_function_01.js",
+      "family": "exported_function",
+      "sha256": "368ba370a502556f7b72263c2345a1a9f17189d52077e3a6e0c8a2488b22cc0f",
+      "source": "export function bench_exported_function_1(value) {\n  return value + 101;\n}\n",
+      "expected": [
+        {
+          "name": "bench_exported_function_1",
+          "start_line": 1,
+          "evidence_line": 2,
+          "evidence_text": "return value + 101;",
+          "query": "bench_exported_function_1"
+        }
+      ]
+    },
+    {
+      "path": "javascript/exported_function_02.js",
+      "family": "exported_function",
+      "sha256": "5f0e8f72b127f239f31a79296d5b730693b324d6da71eaae4ad9018f482fdf79",
+      "source": "\nexport function bench_exported_function_2(value) {\n  return value + 102;\n}\n",
+      "expected": [
+        {
+          "name": "bench_exported_function_2",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + 102;",
+          "query": "bench_exported_function_2"
+        }
+      ]
+    },
+    {
+      "path": "javascript/exported_function_03.js",
+      "family": "exported_function",
+      "sha256": "aeb836dca9e78977ea528e032039ef029a365a9420f35a92a7121ca285bd9241",
+      "source": "/* function phantom() {} */\nexport function bench_exported_function_3(value) {\n  return value + 103;\n}\n",
+      "expected": [
+        {
+          "name": "bench_exported_function_3",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + 103;",
+          "query": "bench_exported_function_3"
+        }
+      ]
+    },
+    {
+      "path": "javascript/exported_function_04.js",
+      "family": "exported_function",
+      "sha256": "5b7dc417144667f7a8feec0a5919974f39ebc3d86508b597d873232af3659e2d",
+      "source": "// chú thích\r\n\r\nexport function bench_exported_function_4(value) {\r\n  return value + 104;\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_exported_function_4",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 104;",
+          "query": "bench_exported_function_4"
+        }
+      ]
+    },
+    {
+      "path": "javascript/arrow_single_parameter_01.js",
+      "family": "arrow_single_parameter",
+      "sha256": "e24566fd96d2f10c3455e2f97f16a5d889399c9bb6bdf221eb34aefa4133ddad",
+      "source": "export const bench_arrow_single_parameter_1 = value => value + 101;\n",
+      "expected": [
+        {
+          "name": "bench_arrow_single_parameter_1",
+          "start_line": 1,
+          "evidence_line": 1,
+          "evidence_text": "export const bench_arrow_single_parameter_1 = value => value + 101;",
+          "query": "bench_arrow_single_parameter_1"
+        }
+      ]
+    },
+    {
+      "path": "javascript/arrow_single_parameter_02.js",
+      "family": "arrow_single_parameter",
+      "sha256": "d9d82c5345763c64e1078bbab1f31ce807bb61b11f0dcf460b20b84105d4dc25",
+      "source": "\nexport const bench_arrow_single_parameter_2 = value => value + 102;\n",
+      "expected": [
+        {
+          "name": "bench_arrow_single_parameter_2",
+          "start_line": 2,
+          "evidence_line": 2,
+          "evidence_text": "export const bench_arrow_single_parameter_2 = value => value + 102;",
+          "query": "bench_arrow_single_parameter_2"
+        }
+      ]
+    },
+    {
+      "path": "javascript/arrow_single_parameter_03.js",
+      "family": "arrow_single_parameter",
+      "sha256": "81184567375fd410b46099342af787de116fa1ac9069ea36b89499673888fe9e",
+      "source": "/* function phantom() {} */\nexport const bench_arrow_single_parameter_3 = value => value + 103;\n",
+      "expected": [
+        {
+          "name": "bench_arrow_single_parameter_3",
+          "start_line": 2,
+          "evidence_line": 2,
+          "evidence_text": "export const bench_arrow_single_parameter_3 = value => value + 103;",
+          "query": "bench_arrow_single_parameter_3"
+        }
+      ]
+    },
+    {
+      "path": "javascript/arrow_single_parameter_04.js",
+      "family": "arrow_single_parameter",
+      "sha256": "230bc3383a65cb2acaf57c1dddacddb55abc1874584c1b6a2cde0f6f0710f9e8",
+      "source": "// chú thích\r\n\r\nexport const bench_arrow_single_parameter_4 = value => value + 104;\r\n",
+      "expected": [
+        {
+          "name": "bench_arrow_single_parameter_4",
+          "start_line": 3,
+          "evidence_line": 3,
+          "evidence_text": "export const bench_arrow_single_parameter_4 = value => value + 104;",
+          "query": "bench_arrow_single_parameter_4"
+        }
+      ]
+    },
+    {
+      "path": "javascript/class_private_method_01.js",
+      "family": "class_private_method",
+      "sha256": "d5db53b5ecbd2e713af20d8c4335ec9b1e1eac18e452275a8613cfea9a5e5b6d",
+      "source": "class bench_class_private_method_1Container {\n  #bench_class_private_method_1(value) {\n    return value + 101;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_class_private_method_1Container",
+          "start_line": 1,
+          "evidence_line": 3,
+          "evidence_text": "return value + 101;",
+          "query": "bench_class_private_method_1Container"
+        },
+        {
+          "name": "bench_class_private_method_1",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return value + 101;",
+          "query": "bench_class_private_method_1"
+        }
+      ]
+    },
+    {
+      "path": "javascript/class_private_method_02.js",
+      "family": "class_private_method",
+      "sha256": "45bba2383245f85d10893be64fdc7989b6668217dab109e4f6e1ea2a9a2ffa7f",
+      "source": "\nclass bench_class_private_method_2Container {\n  #bench_class_private_method_2(value) {\n    return value + 102;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_class_private_method_2Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return value + 102;",
+          "query": "bench_class_private_method_2Container"
+        },
+        {
+          "name": "bench_class_private_method_2",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 102;",
+          "query": "bench_class_private_method_2"
+        }
+      ]
+    },
+    {
+      "path": "javascript/class_private_method_03.js",
+      "family": "class_private_method",
+      "sha256": "9b00a4b8d6ad18fb3a8dfb08e4e2db03914aba668eef80b5f3d441e470812c33",
+      "source": "/* function phantom() {} */\nclass bench_class_private_method_3Container {\n  #bench_class_private_method_3(value) {\n    return value + 103;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_class_private_method_3Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return value + 103;",
+          "query": "bench_class_private_method_3Container"
+        },
+        {
+          "name": "bench_class_private_method_3",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + 103;",
+          "query": "bench_class_private_method_3"
+        }
+      ]
+    },
+    {
+      "path": "javascript/class_private_method_04.js",
+      "family": "class_private_method",
+      "sha256": "603b5ee3acfd71f0dba7fe80bbf21717ab36e13c92bdbb928d14035d4c68bdfc",
+      "source": "// chú thích\r\n\r\nclass bench_class_private_method_4Container {\r\n  #bench_class_private_method_4(value) {\r\n    return value + 104;\r\n  }\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_class_private_method_4Container",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "return value + 104;",
+          "query": "bench_class_private_method_4Container"
+        },
+        {
+          "name": "bench_class_private_method_4",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + 104;",
+          "query": "bench_class_private_method_4"
+        }
+      ]
+    },
+    {
+      "path": "javascript/getter_01.js",
+      "family": "getter",
+      "sha256": "563b1fdf5d4e8e21a9bd457a8810b44412373eaf49948d568882126fc44b86ee",
+      "source": "class bench_getter_1Container {\n  get bench_getter_1() {\n    return 101;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_getter_1Container",
+          "start_line": 1,
+          "evidence_line": 3,
+          "evidence_text": "return 101;",
+          "query": "bench_getter_1Container"
+        },
+        {
+          "name": "bench_getter_1",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "return 101;",
+          "query": "bench_getter_1"
+        }
+      ]
+    },
+    {
+      "path": "javascript/getter_02.js",
+      "family": "getter",
+      "sha256": "db64aaa06a5e28d77f9de4dcc4267d45c84aef8de66f803a4f2b97b4b0ab694c",
+      "source": "\nclass bench_getter_2Container {\n  get bench_getter_2() {\n    return 102;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_getter_2Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return 102;",
+          "query": "bench_getter_2Container"
+        },
+        {
+          "name": "bench_getter_2",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return 102;",
+          "query": "bench_getter_2"
+        }
+      ]
+    },
+    {
+      "path": "javascript/getter_03.js",
+      "family": "getter",
+      "sha256": "669317e9dfc5e29790bf34deb9237e303cc8a30ab8533404c2571dbeb404cd90",
+      "source": "/* function phantom() {} */\nclass bench_getter_3Container {\n  get bench_getter_3() {\n    return 103;\n  }\n}\n",
+      "expected": [
+        {
+          "name": "bench_getter_3Container",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "return 103;",
+          "query": "bench_getter_3Container"
+        },
+        {
+          "name": "bench_getter_3",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return 103;",
+          "query": "bench_getter_3"
+        }
+      ]
+    },
+    {
+      "path": "javascript/getter_04.js",
+      "family": "getter",
+      "sha256": "6e8ce218c9d01b1e9230642c857ac9bee5a259aaec85d08752b9af0d877b635f",
+      "source": "// chú thích\r\n\r\nclass bench_getter_4Container {\r\n  get bench_getter_4() {\r\n    return 104;\r\n  }\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_getter_4Container",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "return 104;",
+          "query": "bench_getter_4Container"
+        },
+        {
+          "name": "bench_getter_4",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return 104;",
+          "query": "bench_getter_4"
+        }
+      ]
+    },
+    {
+      "path": "javascript/async_multiline_function_01.js",
+      "family": "async_multiline_function",
+      "sha256": "cb1717ebfc44ae7732b4050a7814659046a0ba789ce249259fab721bafea44ff",
+      "source": "export async function bench_async_multiline_function_1(\n  value\n) {\n  return value + 101;\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_multiline_function_1",
+          "start_line": 1,
+          "evidence_line": 4,
+          "evidence_text": "return value + 101;",
+          "query": "bench_async_multiline_function_1"
+        }
+      ]
+    },
+    {
+      "path": "javascript/async_multiline_function_02.js",
+      "family": "async_multiline_function",
+      "sha256": "c5c17b5912f63b26915818f50e93f046507d3d80da88304e9ad46a3c3dae477f",
+      "source": "\nexport async function bench_async_multiline_function_2(\n  value\n) {\n  return value + 102;\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_multiline_function_2",
+          "start_line": 2,
+          "evidence_line": 5,
+          "evidence_text": "return value + 102;",
+          "query": "bench_async_multiline_function_2"
+        }
+      ]
+    },
+    {
+      "path": "javascript/async_multiline_function_03.js",
+      "family": "async_multiline_function",
+      "sha256": "aa82cf082b01e870c1adfe6fb70c1c49d1a574be3452ec73d3aa537f1cbb0094",
+      "source": "/* function phantom() {} */\nexport async function bench_async_multiline_function_3(\n  value\n) {\n  return value + 103;\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_multiline_function_3",
+          "start_line": 2,
+          "evidence_line": 5,
+          "evidence_text": "return value + 103;",
+          "query": "bench_async_multiline_function_3"
+        }
+      ]
+    },
+    {
+      "path": "javascript/async_multiline_function_04.js",
+      "family": "async_multiline_function",
+      "sha256": "6b742da6074fd9dd853240a0e89b22686f76e2bd70141969ac1467499e114245",
+      "source": "// chú thích\r\n\r\nexport async function bench_async_multiline_function_4(\r\n  value\r\n) {\r\n  return value + 104;\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_async_multiline_function_4",
+          "start_line": 3,
+          "evidence_line": 6,
+          "evidence_text": "return value + 104;",
+          "query": "bench_async_multiline_function_4"
+        }
+      ]
+    },
+    {
+      "path": "javascript/negative_comment_1.js",
+      "family": "comment_negative",
+      "sha256": "1ecffcce584b20f7a1f47fe6ba3aeb5fbe586e5a553451439cb4acee0914cc30",
+      "source": "/* function phantom() {} */\n",
+      "expected": []
+    },
+    {
+      "path": "javascript/negative_comment_2.js",
+      "family": "comment_negative",
+      "sha256": "bce8e07e89de24e46518a092cde350a49c82ad3b949032bfc343fce6700f82ba",
+      "source": "/* function phantom() {} */\n/* function phantom() {} */\n",
+      "expected": []
+    },
+    {
+      "path": "go/generic_function_01.go",
+      "family": "generic_function",
+      "sha256": "05de659595c80051dcafbad9b7c4c5bf7b93ea4e5d3fd51a89be8798f0eaceac",
+      "source": "package benchmark\n\nfunc BenchGenericfunction1[T ~int](value T) T {\n return value + T(101)\n}\n",
+      "expected": [
+        {
+          "name": "BenchGenericfunction1",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "return value + T(101)",
+          "query": "BenchGenericfunction1"
+        }
+      ]
+    },
+    {
+      "path": "go/generic_function_02.go",
+      "family": "generic_function",
+      "sha256": "5996e7ac7d89adce6eec40c79086c14e6aeece2a39d0a82c113156bd227a1f19",
+      "source": "package benchmark\n\n\nfunc BenchGenericfunction2[T ~int](value T) T {\n return value + T(102)\n}\n",
+      "expected": [
+        {
+          "name": "BenchGenericfunction2",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + T(102)",
+          "query": "BenchGenericfunction2"
+        }
+      ]
+    },
+    {
+      "path": "go/generic_function_03.go",
+      "family": "generic_function",
+      "sha256": "5ea25d46dece207672c27909698e1cbf5398bde97281514dd8df78673e73d53c",
+      "source": "package benchmark\n\n// func Phantom() {}\nfunc BenchGenericfunction3[T ~int](value T) T {\n return value + T(103)\n}\n",
+      "expected": [
+        {
+          "name": "BenchGenericfunction3",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + T(103)",
+          "query": "BenchGenericfunction3"
+        }
+      ]
+    },
+    {
+      "path": "go/generic_function_04.go",
+      "family": "generic_function",
+      "sha256": "d9a5774322841e7f9fd478c0c04c15c2f745dd1aed5ee6f0ae2ac17dbd6b1995",
+      "source": "package benchmark\r\n\r\n// chú thích\r\n\r\nfunc BenchGenericfunction4[T ~int](value T) T {\r\n return value + T(104)\r\n}\r\n",
+      "expected": [
+        {
+          "name": "BenchGenericfunction4",
+          "start_line": 5,
+          "evidence_line": 6,
+          "evidence_text": "return value + T(104)",
+          "query": "BenchGenericfunction4"
+        }
+      ]
+    },
+    {
+      "path": "go/multiline_function_01.go",
+      "family": "multiline_function",
+      "sha256": "eff846140b7a65ca84aaaa050b0c9725faad288adf085fc44da1cebfde7be6df",
+      "source": "package benchmark\n\nfunc BenchMultilinefunction1(\n value int,\n) int {\n return value + 101\n}\n",
+      "expected": [
+        {
+          "name": "BenchMultilinefunction1",
+          "start_line": 3,
+          "evidence_line": 6,
+          "evidence_text": "return value + 101",
+          "query": "BenchMultilinefunction1"
+        }
+      ]
+    },
+    {
+      "path": "go/multiline_function_02.go",
+      "family": "multiline_function",
+      "sha256": "27ca33bf3aed96f3c7b28130171062e8c13c4786cff5b6515d459df91be63a78",
+      "source": "package benchmark\n\n\nfunc BenchMultilinefunction2(\n value int,\n) int {\n return value + 102\n}\n",
+      "expected": [
+        {
+          "name": "BenchMultilinefunction2",
+          "start_line": 4,
+          "evidence_line": 7,
+          "evidence_text": "return value + 102",
+          "query": "BenchMultilinefunction2"
+        }
+      ]
+    },
+    {
+      "path": "go/multiline_function_03.go",
+      "family": "multiline_function",
+      "sha256": "4c81c8819be1a022dc62a30751fee44bf48980b098204dd27206a1a31f950126",
+      "source": "package benchmark\n\n// func Phantom() {}\nfunc BenchMultilinefunction3(\n value int,\n) int {\n return value + 103\n}\n",
+      "expected": [
+        {
+          "name": "BenchMultilinefunction3",
+          "start_line": 4,
+          "evidence_line": 7,
+          "evidence_text": "return value + 103",
+          "query": "BenchMultilinefunction3"
+        }
+      ]
+    },
+    {
+      "path": "go/multiline_function_04.go",
+      "family": "multiline_function",
+      "sha256": "eff78626c242432c29198eab521244d35b55b38d4f9e17ce75794838e7e5d9ad",
+      "source": "package benchmark\r\n\r\n// chú thích\r\n\r\nfunc BenchMultilinefunction4(\r\n value int,\r\n) int {\r\n return value + 104\r\n}\r\n",
+      "expected": [
+        {
+          "name": "BenchMultilinefunction4",
+          "start_line": 5,
+          "evidence_line": 8,
+          "evidence_text": "return value + 104",
+          "query": "BenchMultilinefunction4"
+        }
+      ]
+    },
+    {
+      "path": "go/receiver_method_01.go",
+      "family": "receiver_method",
+      "sha256": "91675ef4d770b48ab6aedc67690010eedfd58ea250180fdd6f8bd57c14602790",
+      "source": "package benchmark\n\ntype BenchReceivermethod1Container struct{}\nfunc (c *BenchReceivermethod1Container) BenchReceivermethod1(value int) int {\n return value + 101\n}\n",
+      "expected": [
+        {
+          "name": "BenchReceivermethod1Container",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "return value + 101",
+          "query": "BenchReceivermethod1Container"
+        },
+        {
+          "name": "BenchReceivermethod1",
+          "start_line": 4,
+          "evidence_line": 5,
+          "evidence_text": "return value + 101",
+          "query": "BenchReceivermethod1"
+        }
+      ]
+    },
+    {
+      "path": "go/receiver_method_02.go",
+      "family": "receiver_method",
+      "sha256": "ff1933692a2236a54c7b6e8d21c56b7da2eb0b0240d277acbd863196ef20bd9c",
+      "source": "package benchmark\n\n\ntype BenchReceivermethod2Container struct{}\nfunc (c *BenchReceivermethod2Container) BenchReceivermethod2(value int) int {\n return value + 102\n}\n",
+      "expected": [
+        {
+          "name": "BenchReceivermethod2Container",
+          "start_line": 4,
+          "evidence_line": 6,
+          "evidence_text": "return value + 102",
+          "query": "BenchReceivermethod2Container"
+        },
+        {
+          "name": "BenchReceivermethod2",
+          "start_line": 5,
+          "evidence_line": 6,
+          "evidence_text": "return value + 102",
+          "query": "BenchReceivermethod2"
+        }
+      ]
+    },
+    {
+      "path": "go/receiver_method_03.go",
+      "family": "receiver_method",
+      "sha256": "757f49d664396da292ac850598b6eea0574777778f1e852cf249ffd8de25bef1",
+      "source": "package benchmark\n\n// func Phantom() {}\ntype BenchReceivermethod3Container struct{}\nfunc (c *BenchReceivermethod3Container) BenchReceivermethod3(value int) int {\n return value + 103\n}\n",
+      "expected": [
+        {
+          "name": "BenchReceivermethod3Container",
+          "start_line": 4,
+          "evidence_line": 6,
+          "evidence_text": "return value + 103",
+          "query": "BenchReceivermethod3Container"
+        },
+        {
+          "name": "BenchReceivermethod3",
+          "start_line": 5,
+          "evidence_line": 6,
+          "evidence_text": "return value + 103",
+          "query": "BenchReceivermethod3"
+        }
+      ]
+    },
+    {
+      "path": "go/receiver_method_04.go",
+      "family": "receiver_method",
+      "sha256": "8333135352e5378d0faf6a0bd3a771e0ef7074bb75947b3b1cea3d5c97f1593a",
+      "source": "package benchmark\r\n\r\n// chú thích\r\n\r\ntype BenchReceivermethod4Container struct{}\r\nfunc (c *BenchReceivermethod4Container) BenchReceivermethod4(value int) int {\r\n return value + 104\r\n}\r\n",
+      "expected": [
+        {
+          "name": "BenchReceivermethod4Container",
+          "start_line": 5,
+          "evidence_line": 7,
+          "evidence_text": "return value + 104",
+          "query": "BenchReceivermethod4Container"
+        },
+        {
+          "name": "BenchReceivermethod4",
+          "start_line": 6,
+          "evidence_line": 7,
+          "evidence_text": "return value + 104",
+          "query": "BenchReceivermethod4"
+        }
+      ]
+    },
+    {
+      "path": "go/interface_type_01.go",
+      "family": "interface_type",
+      "sha256": "a47fdd16a079c08a99552704fec53baa3df3c76f1b67056c95e55bf654e7bd20",
+      "source": "package benchmark\n\ntype BenchInterfacetype1Contract interface {\n BenchInterfacetype1(value int) int\n}\n",
+      "expected": [
+        {
+          "name": "BenchInterfacetype1Contract",
+          "start_line": 3,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchInterfacetype1Contract"
+        },
+        {
+          "name": "BenchInterfacetype1",
+          "start_line": 4,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchInterfacetype1"
+        }
+      ]
+    },
+    {
+      "path": "go/interface_type_02.go",
+      "family": "interface_type",
+      "sha256": "f0e4fdc809655c276136aec63e5ddce6696167e1096199aded50da1b5c2f7bff",
+      "source": "package benchmark\n\n\ntype BenchInterfacetype2Contract interface {\n BenchInterfacetype2(value int) int\n}\n",
+      "expected": [
+        {
+          "name": "BenchInterfacetype2Contract",
+          "start_line": 4,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchInterfacetype2Contract"
+        },
+        {
+          "name": "BenchInterfacetype2",
+          "start_line": 5,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchInterfacetype2"
+        }
+      ]
+    },
+    {
+      "path": "go/interface_type_03.go",
+      "family": "interface_type",
+      "sha256": "169061d48e83fef4c40ec753916a7f10dc09427217df6123372f68bc28cd6d3b",
+      "source": "package benchmark\n\n// func Phantom() {}\ntype BenchInterfacetype3Contract interface {\n BenchInterfacetype3(value int) int\n}\n",
+      "expected": [
+        {
+          "name": "BenchInterfacetype3Contract",
+          "start_line": 4,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchInterfacetype3Contract"
+        },
+        {
+          "name": "BenchInterfacetype3",
+          "start_line": 5,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchInterfacetype3"
+        }
+      ]
+    },
+    {
+      "path": "go/interface_type_04.go",
+      "family": "interface_type",
+      "sha256": "3aa7ecfcac9cfb1cc734285b74cb978c04f24446a25fc5e0c32ce9bde0325e06",
+      "source": "package benchmark\r\n\r\n// chú thích\r\n\r\ntype BenchInterfacetype4Contract interface {\r\n BenchInterfacetype4(value int) int\r\n}\r\n",
+      "expected": [
+        {
+          "name": "BenchInterfacetype4Contract",
+          "start_line": 5,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchInterfacetype4Contract"
+        },
+        {
+          "name": "BenchInterfacetype4",
+          "start_line": 6,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchInterfacetype4"
+        }
+      ]
+    },
+    {
+      "path": "go/type_alias_01.go",
+      "family": "type_alias",
+      "sha256": "9e130a99960fe92960387dbebbca25c10be16bd4991ebd9e46df472d71969f85",
+      "source": "package benchmark\n\ntype BenchTypealias1 = int\n",
+      "expected": [
+        {
+          "name": "BenchTypealias1",
+          "start_line": 3,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchTypealias1"
+        }
+      ]
+    },
+    {
+      "path": "go/type_alias_02.go",
+      "family": "type_alias",
+      "sha256": "bf9911b38b81c4f7431db124564f13ffae63ae7fe7c3ca90e5e26bcef1cf6796",
+      "source": "package benchmark\n\n\ntype BenchTypealias2 = int\n",
+      "expected": [
+        {
+          "name": "BenchTypealias2",
+          "start_line": 4,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchTypealias2"
+        }
+      ]
+    },
+    {
+      "path": "go/type_alias_03.go",
+      "family": "type_alias",
+      "sha256": "f3bda4f96e5931548b2c02ee09faf33e63f4c1f1ddeef695cc1a07c552a9d41b",
+      "source": "package benchmark\n\n// func Phantom() {}\ntype BenchTypealias3 = int\n",
+      "expected": [
+        {
+          "name": "BenchTypealias3",
+          "start_line": 4,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchTypealias3"
+        }
+      ]
+    },
+    {
+      "path": "go/type_alias_04.go",
+      "family": "type_alias",
+      "sha256": "e46c44a2d31ef3b491b013afbe468ebd231dc9c75b5cb86eb48cb0621f5fdde4",
+      "source": "package benchmark\r\n\r\n// chú thích\r\n\r\ntype BenchTypealias4 = int\r\n",
+      "expected": [
+        {
+          "name": "BenchTypealias4",
+          "start_line": 5,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "BenchTypealias4"
+        }
+      ]
+    },
+    {
+      "path": "go/negative_comment_1.go",
+      "family": "comment_negative",
+      "sha256": "75bec1ede52cb216c3101eb4e4b63cc270ffce47c1e9593dfb2fa5640221dac2",
+      "source": "package benchmark\n\n// func Phantom() {}\n",
+      "expected": []
+    },
+    {
+      "path": "go/negative_comment_2.go",
+      "family": "comment_negative",
+      "sha256": "14d127d86cabfdd9abaf99345f5b5ea8f6d31166a6c440b21426e103e23a4e14",
+      "source": "package benchmark\n\n// func Phantom() {}\n// func Phantom() {}\n",
+      "expected": []
+    },
+    {
+      "path": "rust/async_function_01.rs",
+      "family": "async_function",
+      "sha256": "52a1b9399350bf4d940e3c4319c871e7a47357083d9de9433a91669d8057d607",
+      "source": "pub async fn bench_async_function_1(value: i32) -> i32 {\n value + 101\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_function_1",
+          "start_line": 1,
+          "evidence_line": 2,
+          "evidence_text": "value + 101",
+          "query": "bench_async_function_1"
+        }
+      ]
+    },
+    {
+      "path": "rust/async_function_02.rs",
+      "family": "async_function",
+      "sha256": "f5324a394a1ceba3507c38e5f520e75c09294a18a02fdb4bf1c4cf9de9ebac8c",
+      "source": "#[allow(dead_code)]\n\npub async fn bench_async_function_2(value: i32) -> i32 {\n value + 102\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_function_2",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "value + 102",
+          "query": "bench_async_function_2"
+        }
+      ]
+    },
+    {
+      "path": "rust/async_function_03.rs",
+      "family": "async_function",
+      "sha256": "bbf12fc820c1d95893c49b97484b67175ab7a09f86465ac8f4cb57c9b1b7138a",
+      "source": "// pub fn phantom() {}\npub async fn bench_async_function_3(value: i32) -> i32 {\n value + 103\n}\n",
+      "expected": [
+        {
+          "name": "bench_async_function_3",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "value + 103",
+          "query": "bench_async_function_3"
+        }
+      ]
+    },
+    {
+      "path": "rust/async_function_04.rs",
+      "family": "async_function",
+      "sha256": "c10f3d4c397b0b3e73aed5eafb93de40b5cf8b15922f49ee183e901564632742",
+      "source": "// chú thích\r\n\r\npub async fn bench_async_function_4(value: i32) -> i32 {\r\n value + 104\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_async_function_4",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "value + 104",
+          "query": "bench_async_function_4"
+        }
+      ]
+    },
+    {
+      "path": "rust/generic_function_01.rs",
+      "family": "generic_function",
+      "sha256": "ca12903ffcf2ab79653899288061729afb59f93365ba6d30a069a3ce8fb41a83",
+      "source": "pub fn bench_generic_function_1<T: Into<i32>>(value: T) -> i32 {\n value.into() + 101\n}\n",
+      "expected": [
+        {
+          "name": "bench_generic_function_1",
+          "start_line": 1,
+          "evidence_line": 2,
+          "evidence_text": "value.into() + 101",
+          "query": "bench_generic_function_1"
+        }
+      ]
+    },
+    {
+      "path": "rust/generic_function_02.rs",
+      "family": "generic_function",
+      "sha256": "0d00b00d1f0350a5b77aa4cef8bded2d6428aa2ae339026dfd507e7a6318e6fd",
+      "source": "#[allow(dead_code)]\n\npub fn bench_generic_function_2<T: Into<i32>>(value: T) -> i32 {\n value.into() + 102\n}\n",
+      "expected": [
+        {
+          "name": "bench_generic_function_2",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "value.into() + 102",
+          "query": "bench_generic_function_2"
+        }
+      ]
+    },
+    {
+      "path": "rust/generic_function_03.rs",
+      "family": "generic_function",
+      "sha256": "bd3c072ba42b93c1ea795e72cf46c9045fcabdfdc767f41dacddbddbf7600b33",
+      "source": "// pub fn phantom() {}\npub fn bench_generic_function_3<T: Into<i32>>(value: T) -> i32 {\n value.into() + 103\n}\n",
+      "expected": [
+        {
+          "name": "bench_generic_function_3",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "value.into() + 103",
+          "query": "bench_generic_function_3"
+        }
+      ]
+    },
+    {
+      "path": "rust/generic_function_04.rs",
+      "family": "generic_function",
+      "sha256": "80b2603c767e22c9549f819ec3cdeead9dc28e8134fdb50d200998225e43d84f",
+      "source": "// chú thích\r\n\r\npub fn bench_generic_function_4<T: Into<i32>>(value: T) -> i32 {\r\n value.into() + 104\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_generic_function_4",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "value.into() + 104",
+          "query": "bench_generic_function_4"
+        }
+      ]
+    },
+    {
+      "path": "rust/public_visibility_01.rs",
+      "family": "public_visibility",
+      "sha256": "944f96e4bcf4bd4987e48557631e148e6b4a4598332077247e62a12d8f7db2cd",
+      "source": "pub(crate) fn bench_public_visibility_1(value: i32) -> i32 {\n value + 101\n}\n",
+      "expected": [
+        {
+          "name": "bench_public_visibility_1",
+          "start_line": 1,
+          "evidence_line": 2,
+          "evidence_text": "value + 101",
+          "query": "bench_public_visibility_1"
+        }
+      ]
+    },
+    {
+      "path": "rust/public_visibility_02.rs",
+      "family": "public_visibility",
+      "sha256": "eb41988722953d36303e64427acf8afffd83467ab97757dc33b75a4b07083b47",
+      "source": "#[allow(dead_code)]\n\npub(crate) fn bench_public_visibility_2(value: i32) -> i32 {\n value + 102\n}\n",
+      "expected": [
+        {
+          "name": "bench_public_visibility_2",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "value + 102",
+          "query": "bench_public_visibility_2"
+        }
+      ]
+    },
+    {
+      "path": "rust/public_visibility_03.rs",
+      "family": "public_visibility",
+      "sha256": "7cf255f69b1e7c103b713d98c49056897fd05f6a6d92e4eea72a0b59b0b85d1c",
+      "source": "// pub fn phantom() {}\npub(crate) fn bench_public_visibility_3(value: i32) -> i32 {\n value + 103\n}\n",
+      "expected": [
+        {
+          "name": "bench_public_visibility_3",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "value + 103",
+          "query": "bench_public_visibility_3"
+        }
+      ]
+    },
+    {
+      "path": "rust/public_visibility_04.rs",
+      "family": "public_visibility",
+      "sha256": "6db32e1acca5f0a1ba580e3909041bd37944d6ac4ff7763be1dd1dd5dfa9eb46",
+      "source": "// chú thích\r\n\r\npub(crate) fn bench_public_visibility_4(value: i32) -> i32 {\r\n value + 104\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_public_visibility_4",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "value + 104",
+          "query": "bench_public_visibility_4"
+        }
+      ]
+    },
+    {
+      "path": "rust/trait_method_01.rs",
+      "family": "trait_method",
+      "sha256": "f050a26b5024a6e242877bf8dabad3dbc96d4e9be9936bc1995a05ecca28f173",
+      "source": "pub trait bench_trait_method_1Contract {\n fn bench_trait_method_1(&self, value: i32) -> i32;\n}\n",
+      "expected": [
+        {
+          "name": "bench_trait_method_1Contract",
+          "start_line": 1,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_trait_method_1Contract"
+        },
+        {
+          "name": "bench_trait_method_1",
+          "start_line": 2,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_trait_method_1"
+        }
+      ]
+    },
+    {
+      "path": "rust/trait_method_02.rs",
+      "family": "trait_method",
+      "sha256": "75532b97296267fcc2831d8ce48ed2380a8823395803df5a0aca020c5cfc2241",
+      "source": "#[allow(dead_code)]\n\npub trait bench_trait_method_2Contract {\n fn bench_trait_method_2(&self, value: i32) -> i32;\n}\n",
+      "expected": [
+        {
+          "name": "bench_trait_method_2Contract",
+          "start_line": 3,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_trait_method_2Contract"
+        },
+        {
+          "name": "bench_trait_method_2",
+          "start_line": 4,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_trait_method_2"
+        }
+      ]
+    },
+    {
+      "path": "rust/trait_method_03.rs",
+      "family": "trait_method",
+      "sha256": "c670aca31b6e2c0447ecf35df8c9ca654402f272cc21fbc0963103684cafaae2",
+      "source": "// pub fn phantom() {}\npub trait bench_trait_method_3Contract {\n fn bench_trait_method_3(&self, value: i32) -> i32;\n}\n",
+      "expected": [
+        {
+          "name": "bench_trait_method_3Contract",
+          "start_line": 2,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_trait_method_3Contract"
+        },
+        {
+          "name": "bench_trait_method_3",
+          "start_line": 3,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_trait_method_3"
+        }
+      ]
+    },
+    {
+      "path": "rust/trait_method_04.rs",
+      "family": "trait_method",
+      "sha256": "804b5801175fea923f89aab0c31ad27c6e7517c4e781f816a3d6820338d7e6c7",
+      "source": "// chú thích\r\n\r\npub trait bench_trait_method_4Contract {\r\n fn bench_trait_method_4(&self, value: i32) -> i32;\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_trait_method_4Contract",
+          "start_line": 3,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_trait_method_4Contract"
+        },
+        {
+          "name": "bench_trait_method_4",
+          "start_line": 4,
+          "evidence_line": null,
+          "evidence_text": null,
+          "query": "bench_trait_method_4"
+        }
+      ]
+    },
+    {
+      "path": "rust/multiline_function_01.rs",
+      "family": "multiline_function",
+      "sha256": "20bb4d38786a8848dc54b51f384ba47d81621a2996c6895668525306de295d6a",
+      "source": "pub fn bench_multiline_function_1(\n value: i32,\n) -> i32 {\n value + 101\n}\n",
+      "expected": [
+        {
+          "name": "bench_multiline_function_1",
+          "start_line": 1,
+          "evidence_line": 4,
+          "evidence_text": "value + 101",
+          "query": "bench_multiline_function_1"
+        }
+      ]
+    },
+    {
+      "path": "rust/multiline_function_02.rs",
+      "family": "multiline_function",
+      "sha256": "9ce4234508d5549dd4682a0bd5b23f5ab1e69fcf5aa97662aa35c1754a11bed1",
+      "source": "#[allow(dead_code)]\n\npub fn bench_multiline_function_2(\n value: i32,\n) -> i32 {\n value + 102\n}\n",
+      "expected": [
+        {
+          "name": "bench_multiline_function_2",
+          "start_line": 3,
+          "evidence_line": 6,
+          "evidence_text": "value + 102",
+          "query": "bench_multiline_function_2"
+        }
+      ]
+    },
+    {
+      "path": "rust/multiline_function_03.rs",
+      "family": "multiline_function",
+      "sha256": "65d54c9af62c16990f9156edad9db2ab1701d016802318054952e29298d05b04",
+      "source": "// pub fn phantom() {}\npub fn bench_multiline_function_3(\n value: i32,\n) -> i32 {\n value + 103\n}\n",
+      "expected": [
+        {
+          "name": "bench_multiline_function_3",
+          "start_line": 2,
+          "evidence_line": 5,
+          "evidence_text": "value + 103",
+          "query": "bench_multiline_function_3"
+        }
+      ]
+    },
+    {
+      "path": "rust/multiline_function_04.rs",
+      "family": "multiline_function",
+      "sha256": "252cfd32fff5666de9adc2e821f4c3548f4d0de64f6f051d620dd241ff40a5aa",
+      "source": "// chú thích\r\n\r\npub fn bench_multiline_function_4(\r\n value: i32,\r\n) -> i32 {\r\n value + 104\r\n}\r\n",
+      "expected": [
+        {
+          "name": "bench_multiline_function_4",
+          "start_line": 3,
+          "evidence_line": 6,
+          "evidence_text": "value + 104",
+          "query": "bench_multiline_function_4"
+        }
+      ]
+    },
+    {
+      "path": "rust/negative_comment_1.rs",
+      "family": "comment_negative",
+      "sha256": "a16d06f67c7408e81c49305878caa98cd2d616d5e9da6ba5a4e4505e6e59c96c",
+      "source": "// pub fn phantom() {}\n",
+      "expected": []
+    },
+    {
+      "path": "rust/negative_comment_2.rs",
+      "family": "comment_negative",
+      "sha256": "f91676984ce3b0a2837d63c2febb11a7c9294638794eaa2d99c4b7b2b0f6ec3a",
+      "source": "// pub fn phantom() {}\n// pub fn phantom() {}\n",
+      "expected": []
+    },
+    {
+      "path": "sql/table_01.sql",
+      "family": "table",
+      "sha256": "c6e9efe7bed71ea11bfc5a9acebb1d1c73341ef5908669f2f3293fae04d2d3df",
+      "source": "CREATE TABLE bench_table_1 (\n id INTEGER PRIMARY KEY,\n amount INTEGER DEFAULT 101\n);\n",
+      "expected": [
+        {
+          "name": "bench_table_1",
+          "start_line": 1,
+          "evidence_line": 3,
+          "evidence_text": "amount INTEGER DEFAULT 101",
+          "query": "bench_table_1"
+        }
+      ]
+    },
+    {
+      "path": "sql/table_02.sql",
+      "family": "table",
+      "sha256": "9a35a5399086b45cfa7cb9067eba430f2d16db7d3998ac2a1e6fdb4175109f1c",
+      "source": "\nCREATE TABLE bench_table_2 (\n id INTEGER PRIMARY KEY,\n amount INTEGER DEFAULT 102\n);\n",
+      "expected": [
+        {
+          "name": "bench_table_2",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "amount INTEGER DEFAULT 102",
+          "query": "bench_table_2"
+        }
+      ]
+    },
+    {
+      "path": "sql/table_03.sql",
+      "family": "table",
+      "sha256": "aedd6a5d9202e6424a5d2b91a05c6167d578fe48b48d128049ee05be867a5d2b",
+      "source": "-- CREATE TABLE phantom (id INTEGER);\nCREATE TABLE bench_table_3 (\n id INTEGER PRIMARY KEY,\n amount INTEGER DEFAULT 103\n);\n",
+      "expected": [
+        {
+          "name": "bench_table_3",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "amount INTEGER DEFAULT 103",
+          "query": "bench_table_3"
+        }
+      ]
+    },
+    {
+      "path": "sql/table_04.sql",
+      "family": "table",
+      "sha256": "28eb33d4ce2c1be0ae15673bab55532281b665ee6f0484c9eb2254f9ffcb0db4",
+      "source": "-- chú thích\r\n\r\nCREATE TABLE bench_table_4 (\r\n id INTEGER PRIMARY KEY,\r\n amount INTEGER DEFAULT 104\r\n);\r\n",
+      "expected": [
+        {
+          "name": "bench_table_4",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "amount INTEGER DEFAULT 104",
+          "query": "bench_table_4"
+        }
+      ]
+    },
+    {
+      "path": "sql/view_01.sql",
+      "family": "view",
+      "sha256": "e6be940d61d56c7b993c26e34643971ab307369510cc9540dff63ccf25b1eb6b",
+      "source": "CREATE VIEW bench_view_1 AS\n SELECT 101 AS amount;\n",
+      "expected": [
+        {
+          "name": "bench_view_1",
+          "start_line": 1,
+          "evidence_line": 2,
+          "evidence_text": "SELECT 101 AS amount;",
+          "query": "bench_view_1"
+        }
+      ]
+    },
+    {
+      "path": "sql/view_02.sql",
+      "family": "view",
+      "sha256": "0c99bbe3ee863ab7a1e6c147640f08b0efd257fb90e8a9399a7a96cea86b2b79",
+      "source": "\nCREATE VIEW bench_view_2 AS\n SELECT 102 AS amount;\n",
+      "expected": [
+        {
+          "name": "bench_view_2",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "SELECT 102 AS amount;",
+          "query": "bench_view_2"
+        }
+      ]
+    },
+    {
+      "path": "sql/view_03.sql",
+      "family": "view",
+      "sha256": "883c302d40d764c20536c5ca7c712dacb8902afae0c993c8b4b13b9ae293cfe6",
+      "source": "-- CREATE TABLE phantom (id INTEGER);\nCREATE VIEW bench_view_3 AS\n SELECT 103 AS amount;\n",
+      "expected": [
+        {
+          "name": "bench_view_3",
+          "start_line": 2,
+          "evidence_line": 3,
+          "evidence_text": "SELECT 103 AS amount;",
+          "query": "bench_view_3"
+        }
+      ]
+    },
+    {
+      "path": "sql/view_04.sql",
+      "family": "view",
+      "sha256": "600ab2fe383953f7b756579b97c0f4c27bd6916cb231a16932023655a3ebe3a3",
+      "source": "-- chú thích\r\n\r\nCREATE VIEW bench_view_4 AS\r\n SELECT 104 AS amount;\r\n",
+      "expected": [
+        {
+          "name": "bench_view_4",
+          "start_line": 3,
+          "evidence_line": 4,
+          "evidence_text": "SELECT 104 AS amount;",
+          "query": "bench_view_4"
+        }
+      ]
+    },
+    {
+      "path": "sql/quoted_table_01.sql",
+      "family": "quoted_table",
+      "sha256": "1fe61fc1540a9efff165c7e55cf7301f76edfb7c84c61d3f2d0843e5c3cbd65d",
+      "source": "CREATE TABLE \"bench_quoted_table_1\" (id INTEGER DEFAULT 101);\n",
+      "expected": [
+        {
+          "name": "bench_quoted_table_1",
+          "start_line": 1,
+          "evidence_line": 1,
+          "evidence_text": "CREATE TABLE \"bench_quoted_table_1\" (id INTEGER DEFAULT 101);",
+          "query": "bench_quoted_table_1"
+        }
+      ]
+    },
+    {
+      "path": "sql/quoted_table_02.sql",
+      "family": "quoted_table",
+      "sha256": "ce1f35799b9d642f12a985a601d3f43c0483e4c1b9713fa170e8b1a4fc7427d1",
+      "source": "\nCREATE TABLE \"bench_quoted_table_2\" (id INTEGER DEFAULT 102);\n",
+      "expected": [
+        {
+          "name": "bench_quoted_table_2",
+          "start_line": 2,
+          "evidence_line": 2,
+          "evidence_text": "CREATE TABLE \"bench_quoted_table_2\" (id INTEGER DEFAULT 102);",
+          "query": "bench_quoted_table_2"
+        }
+      ]
+    },
+    {
+      "path": "sql/quoted_table_03.sql",
+      "family": "quoted_table",
+      "sha256": "259e68722e7284f71d4727554a0e0cce4350aaa0656ea03351a7fa122a83a6e2",
+      "source": "-- CREATE TABLE phantom (id INTEGER);\nCREATE TABLE \"bench_quoted_table_3\" (id INTEGER DEFAULT 103);\n",
+      "expected": [
+        {
+          "name": "bench_quoted_table_3",
+          "start_line": 2,
+          "evidence_line": 2,
+          "evidence_text": "CREATE TABLE \"bench_quoted_table_3\" (id INTEGER DEFAULT 103);",
+          "query": "bench_quoted_table_3"
+        }
+      ]
+    },
+    {
+      "path": "sql/quoted_table_04.sql",
+      "family": "quoted_table",
+      "sha256": "a3bca3d608ac9dc62d9022775639b803cd744c99cb31c0060edee49fc687dd0d",
+      "source": "-- chú thích\r\n\r\nCREATE TABLE \"bench_quoted_table_4\" (id INTEGER DEFAULT 104);\r\n",
+      "expected": [
+        {
+          "name": "bench_quoted_table_4",
+          "start_line": 3,
+          "evidence_line": 3,
+          "evidence_text": "CREATE TABLE \"bench_quoted_table_4\" (id INTEGER DEFAULT 104);",
+          "query": "bench_quoted_table_4"
+        }
+      ]
+    },
+    {
+      "path": "sql/multiline_view_01.sql",
+      "family": "multiline_view",
+      "sha256": "7a090b3d104e9d0685cb7f87898f3a0de18768f5671c96d9834f0d0c49220efc",
+      "source": "CREATE\n VIEW bench_multiline_view_1 AS\n SELECT 101 AS amount;\n",
+      "expected": [
+        {
+          "name": "bench_multiline_view_1",
+          "start_line": 1,
+          "evidence_line": 3,
+          "evidence_text": "SELECT 101 AS amount;",
+          "query": "bench_multiline_view_1"
+        }
+      ]
+    },
+    {
+      "path": "sql/multiline_view_02.sql",
+      "family": "multiline_view",
+      "sha256": "180be99e0f91b63b4e66dc3d34110b7be6b60a74e116682fd8a448ce741a8af0",
+      "source": "\nCREATE\n VIEW bench_multiline_view_2 AS\n SELECT 102 AS amount;\n",
+      "expected": [
+        {
+          "name": "bench_multiline_view_2",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "SELECT 102 AS amount;",
+          "query": "bench_multiline_view_2"
+        }
+      ]
+    },
+    {
+      "path": "sql/multiline_view_03.sql",
+      "family": "multiline_view",
+      "sha256": "828ba2b776f140d3d8461d1bfbe0eec69520cbd8edf02619f6726be058946048",
+      "source": "-- CREATE TABLE phantom (id INTEGER);\nCREATE\n VIEW bench_multiline_view_3 AS\n SELECT 103 AS amount;\n",
+      "expected": [
+        {
+          "name": "bench_multiline_view_3",
+          "start_line": 2,
+          "evidence_line": 4,
+          "evidence_text": "SELECT 103 AS amount;",
+          "query": "bench_multiline_view_3"
+        }
+      ]
+    },
+    {
+      "path": "sql/multiline_view_04.sql",
+      "family": "multiline_view",
+      "sha256": "2d6461312fce397b6b3d1246d8063211fca73ba437e98154157f807c516a92c9",
+      "source": "-- chú thích\r\n\r\nCREATE\r\n VIEW bench_multiline_view_4 AS\r\n SELECT 104 AS amount;\r\n",
+      "expected": [
+        {
+          "name": "bench_multiline_view_4",
+          "start_line": 3,
+          "evidence_line": 5,
+          "evidence_text": "SELECT 104 AS amount;",
+          "query": "bench_multiline_view_4"
+        }
+      ]
+    },
+    {
+      "path": "sql/lowercase_if_not_exists_01.sql",
+      "family": "lowercase_if_not_exists",
+      "sha256": "f83e2ea9df74601866857dff4beb09938fbd544bcd4a30ac541143d1256f3272",
+      "source": "create table if not exists bench_lowercase_if_not_exists_1 (amount INTEGER DEFAULT 101);\n",
+      "expected": [
+        {
+          "name": "bench_lowercase_if_not_exists_1",
+          "start_line": 1,
+          "evidence_line": 1,
+          "evidence_text": "create table if not exists bench_lowercase_if_not_exists_1 (amount INTEGER DEFAULT 101);",
+          "query": "bench_lowercase_if_not_exists_1"
+        }
+      ]
+    },
+    {
+      "path": "sql/lowercase_if_not_exists_02.sql",
+      "family": "lowercase_if_not_exists",
+      "sha256": "88209733e855e43b0435629eb254e0be3dbd27dae1c44e082e12866a073f56b3",
+      "source": "\ncreate table if not exists bench_lowercase_if_not_exists_2 (amount INTEGER DEFAULT 102);\n",
+      "expected": [
+        {
+          "name": "bench_lowercase_if_not_exists_2",
+          "start_line": 2,
+          "evidence_line": 2,
+          "evidence_text": "create table if not exists bench_lowercase_if_not_exists_2 (amount INTEGER DEFAULT 102);",
+          "query": "bench_lowercase_if_not_exists_2"
+        }
+      ]
+    },
+    {
+      "path": "sql/lowercase_if_not_exists_03.sql",
+      "family": "lowercase_if_not_exists",
+      "sha256": "459b17ff5ee528d0dfb3cf36a343562a6e6c34e0964aa27a107872876398feae",
+      "source": "-- CREATE TABLE phantom (id INTEGER);\ncreate table if not exists bench_lowercase_if_not_exists_3 (amount INTEGER DEFAULT 103);\n",
+      "expected": [
+        {
+          "name": "bench_lowercase_if_not_exists_3",
+          "start_line": 2,
+          "evidence_line": 2,
+          "evidence_text": "create table if not exists bench_lowercase_if_not_exists_3 (amount INTEGER DEFAULT 103);",
+          "query": "bench_lowercase_if_not_exists_3"
+        }
+      ]
+    },
+    {
+      "path": "sql/lowercase_if_not_exists_04.sql",
+      "family": "lowercase_if_not_exists",
+      "sha256": "4342bb01e1aa893287c68b9da7859348e01e4a31f80629fb2b960ac67c068fb6",
+      "source": "-- chú thích\r\n\r\ncreate table if not exists bench_lowercase_if_not_exists_4 (amount INTEGER DEFAULT 104);\r\n",
+      "expected": [
+        {
+          "name": "bench_lowercase_if_not_exists_4",
+          "start_line": 3,
+          "evidence_line": 3,
+          "evidence_text": "create table if not exists bench_lowercase_if_not_exists_4 (amount INTEGER DEFAULT 104);",
+          "query": "bench_lowercase_if_not_exists_4"
+        }
+      ]
+    },
+    {
+      "path": "sql/negative_comment_1.sql",
+      "family": "comment_negative",
+      "sha256": "f37dbf7548d8388e9bf4a2325c21eb000275edef9084195a3ce6a5c70ebbeb42",
+      "source": "-- CREATE TABLE phantom (id INTEGER);\n",
+      "expected": []
+    },
+    {
+      "path": "sql/negative_comment_2.sql",
+      "family": "comment_negative",
+      "sha256": "23005fac5f027b9a0d02442579c72ff84354c70227cb6befb88c231b0205c605",
+      "source": "-- CREATE TABLE phantom (id INTEGER);\n-- CREATE TABLE phantom (id INTEGER);\n",
+      "expected": []
+    }
+  ]
+}
