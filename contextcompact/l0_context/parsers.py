@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import bisect
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -463,10 +464,22 @@ def _parse_regex_code(
     declarations = sorted(set(declarations), key=lambda d: (d.start, d.kind, d.signature))
     total = max(1, len(lines))
     spans: list[SpanRecord] = []
-    for i, decl in enumerate(declarations):
-        fallback = next((r.start - 1 for r in declarations[i + 1:] if r.start > decl.start), total)
+    # Compute next distinct declaration line once, including ties, and
+    # index IDs once rather than copying every potentially overlapping body.
+    distinct = sorted({d.start for d in declarations})
+    fallback_by_start = {start: distinct[i + 1] - 1 if i + 1 < len(distinct) else total
+                         for i, start in enumerate(distinct)}
+    id_lines: list[int] = []
+    id_values: list[str] = []
+    for row, line in enumerate(lines, 1):
+        for match in ID_PATTERN.finditer(line):
+            id_lines.append(row)
+            id_values.append(match.group())
+    for decl in declarations:
+        fallback = fallback_by_start[decl.start]
         end_line = max(decl.start, min(total, decl.end if decl.end is not None else fallback))
-        block_text = "\n".join(lines[decl.start - 1 : end_line])
+        lo = bisect.bisect_left(id_lines, decl.start)
+        hi = bisect.bisect_right(id_lines, end_line)
         spans.append(
             SpanRecord(
                 relPath=rel_path,
@@ -476,7 +489,7 @@ def _parse_regex_code(
                 signature=decl.signature,
                 startLine=decl.start,
                 endLine=end_line,
-                ids=extract_ids(block_text),
+                ids=sorted(set(id_values[lo:hi])),
                 imports=[],
                 snippet=_make_snippet(lines, decl.start, end_line),
             )

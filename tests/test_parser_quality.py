@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import time
 import unittest
 
 from contextcompact import parse_file_content
@@ -155,6 +156,23 @@ class ParserQualityTests(unittest.TestCase):
         source = 'const s = "require(\\\"ghost\\\")";\nimport x from "actual";\nconst y = require("other");\n'
         result = parse_file_content("imports.js", source)
         self.assertEqual(result.imports, ["actual", "other"])
+
+    def test_large_sparse_class_and_dense_declaration_index(self):
+        # Small allowed input with many blank/comment-only lines must not
+        # repeatedly scan from each line to the final member (quadratic).
+        source = "class Sparse {\n" + "\n" * 16000 + "  run() { return 1; }\n}\n"
+        start = time.perf_counter()
+        result = parse_file_content("sparse.ts", source)
+        self.assertLess(time.perf_counter() - start, 3.0)
+        self.assertEqual([(s.startLine, s.endLine) for s in result.spans],
+                         [(1, 16003), (16002, 16002)])
+        self.assertTrue(symbol_in(result.spans[1].signature, "run"))
+        dense = "".join(f"function f_{i}() {{ /* REQ-{i} */ return {i}; }}\n"
+                        for i in range(3000))
+        result = parse_file_content("dense.js", dense)
+        self.assertEqual(len(result.spans), 3000)
+        self.assertEqual(result.spans[-1].ids, ["REQ-2999"])
+        self.assertEqual(result.spans[-1].endLine, 3000)
 
     def test_markdown_variable_length_fences(self):
         tick = chr(96)

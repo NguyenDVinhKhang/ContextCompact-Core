@@ -282,15 +282,24 @@ def javascript_declarations(sm: SourceMap) -> list[Declaration]:
         if sig:
             result.append(Declaration(line, "variable", sig, end))
 
+    # Inspect each scope at its own lexical depth rather than rescanning all
+    # nested candidates. Member names must already begin on the same line.
+    by_depth: dict[int, list[int]] = {}
+    if scopes:
+        for candidate in sm.candidates:
+            by_depth.setdefault(sm.depth(candidate), []).append(candidate)
     for opener, closer, scope_kind in scopes:
-        target_depth = sm.depth(opener + 1)
-        begin_i = bisect.bisect_left(sm.candidates, opener + 1)
-        end_i = bisect.bisect_left(sm.candidates, closer)
+        scope_candidates = by_depth.get(sm.depth(opener + 1), [])
+        begin_i = bisect.bisect_left(scope_candidates, opener + 1)
+        end_i = bisect.bisect_left(scope_candidates, closer)
         consumed = opener + 1
-        for candidate in sm.candidates[begin_i:end_i]:
-            if candidate < consumed or sm.depth(candidate) != target_depth:
+        for candidate in scope_candidates[begin_i:end_i]:
+            if candidate < consumed:
                 continue
-            offset = sm.skip_space(candidate, closer)
+            line_limit = min(closer, sm.line_end(candidate))
+            offset = sm.skip_space(candidate, line_limit)
+            if offset >= line_limit:
+                continue
             if offset >= closer or sm.line(candidate) != sm.line(offset):
                 continue
             # A matching method can begin only at a direct class/interface
