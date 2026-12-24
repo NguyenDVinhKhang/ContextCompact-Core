@@ -156,6 +156,19 @@ class ParserQualityTests(unittest.TestCase):
         result = parse_file_content("imports.js", source)
         self.assertEqual(result.imports, ["actual", "other"])
 
+    def test_markdown_variable_length_fences(self):
+        tick = chr(96)
+        source = "\n".join([
+            "# Actual", tick * 4 + "markdown", tick * 3,
+            "# Not a heading", tick * 4 + " still inside",
+            "[fake](ghost.md)", tick * 5, "## After",
+            "~~~~ language", "~~~", "# Another fake",
+            "~~~~", "## Final", "[real](actual.md)", "",
+        ])
+        result = parse_file_content("fences.md", source)
+        self.assertEqual([x.startLine for x in result.spans], [1, 8, 13])
+        self.assertEqual(result.imports, ["actual.md"])
+
     def test_fallback_on_no_real_declaration(self):
         result = parse_file_content("empty.js", "/*\nfunction ghost() {}\n*/\n")
         self.assertEqual(len(result.spans), 1)

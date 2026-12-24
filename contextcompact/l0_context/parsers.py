@@ -198,21 +198,19 @@ def _parse_markdown(rel_path: str, text: str, lines: list[str]) -> tuple[list[Sp
     spans: list[SpanRecord] = []
     links: list[str] = []
     headings: list[tuple[int, int, str]] = []
-    in_fence = False
     fence_marker = ""
 
     for idx, line in enumerate(lines, start=1):
-        stripped = line.strip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
-            marker = stripped[:3]
-            if not in_fence:
-                in_fence = True
-                fence_marker = marker
-            elif marker == fence_marker:
-                in_fence = False
+        # Fenced code blocks use a matching marker character and a closing
+        # run at least as long as the opener. Shorter runs and nonempty
+        # info strings cannot close an open block.
+        fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence_marker:
+            if fence and fence.group(1)[0] == fence_marker[0] and len(fence.group(1)) >= len(fence_marker) and not fence.group(2).strip():
                 fence_marker = ""
             continue
-        if in_fence:
+        if fence and (fence.group(1)[0] == "~" or "`" not in fence.group(2)):
+            fence_marker = fence.group(1)
             continue
         for link_match in _MD_LINK_RE.finditer(line):
             target = link_match.group(1).strip()
