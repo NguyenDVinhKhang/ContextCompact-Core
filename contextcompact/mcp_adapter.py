@@ -34,9 +34,61 @@ class ContextAccessError(ValueError):
     """Invalid or inaccessible context input. Do not include raw path/content."""
 
 
+_SENSITIVE_KEY = (
+    r"(?:[A-Za-z0-9_.-]*[_.-])?(?:api[_-]?key|secret[_-]?key|secret|password|passwd|"
+    r"client[_-]?secret|private[_-]?key|access[_-]?token|auth[_-]?token|"
+    r"refresh[_-]?token|csrf[_-]?token|authorization)"
+)
+_SENSITIVE_SCALAR = re.compile(
+    rf"""(?im)^([ \t]*(?:-[ \t]+)?["']?{_SENSITIVE_KEY}["']?[ \t]*([:=])[ \t]*)([^\r\n]*)(?=\r?$)"""
+)
+_SENSITIVE_BLOCK = re.compile(
+    rf"""(?im)^[ \t]*(?:-[ \t]+)?["']?{_SENSITIVE_KEY}["']?[ \t]*:[ \t]*[|>][0-9+-]*[ \t]*(?:#[^\r\n]*)?(?=\r?$)"""
+)
+_QUOTED_SCALAR = re.compile(r"""^("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')""")
+
+
+class _ContextRedactor(SecretRedactor):
+    """Supplement core signatures with common single-line config scalars."""
+
+    def redact_text(self, text: str) -> tuple[str, int]:
+        count = 0
+
+        def redact_scalar(match: re.Match[str]) -> str:
+            nonlocal count
+            prefix, separator, value = match.groups()
+            plain = value.strip()
+            if not plain or plain.casefold() in {"true", "false", "null", "none", "~"}:
+                return match.group(0)
+            if plain.startswith("[REDACTED_SECRET]"):
+                return match.group(0)
+            quoted = _QUOTED_SCALAR.match(value)
+            if quoted:
+                literal = quoted.group(1)
+                if "[REDACTED_SECRET]" in literal:
+                    return match.group(0)
+                count += 1
+                return prefix + literal[0] + "[REDACTED_SECRET]" + literal[-1] + value[quoted.end():]
+            if separator == ":":
+                # YAML/plain config values may contain spaces. Do not retain
+                # an unparsed trailing substring (it could be secret text).
+                count += 1
+                return prefix + "[REDACTED_SECRET]"
+            # Do not rewrite arbitrary assignment expressions; core signatures
+            # still apply to them. Only redact a simple literal assignment.
+            if re.fullmatch(r"[A-Za-z0-9_.~+/=-]+", plain):
+                count += 1
+                return prefix + "[REDACTED_SECRET]"
+            return match.group(0)
+
+        cleaned = _SENSITIVE_SCALAR.sub(redact_scalar, text)
+        cleaned, core_count = super().redact_text(cleaned)
+        return cleaned, count + core_count
+
+
 def _redactor() -> SecretRedactor:
     # The standalone MCP adapter has no reason to access Antigravity environment secrets.
-    return SecretRedactor(csrf_env_var="")
+    return _ContextRedactor(csrf_env_var="")
 
 
 def _is_link_or_hidden(info: os.stat_result) -> bool:
@@ -113,19 +165,29 @@ class ContextTools:
             info = target.lstat()
             if _is_link_or_hidden(info):
                 raise ContextAccessError("Hidden paths, symlinks and reparse points are excluded.")
-        if not target.resolve(strict=True).is_relative_to(self.root):
+        canonical = target.resolve(strict=True)
+        if not canonical.is_relative_to(self.root):
             raise ContextAccessError("File must be within the configured root.")
+        # Check the actual resolved names in addition to the requested names.
+        # On Windows, Path.resolve uses the final path name and expands 8.3
+        # aliases. Reject aliases instead of letting them evade sensitive-name
+        # checks or produce duplicate source references.
+        canonical_parts = _validated_parts(canonical.relative_to(self.root).as_posix())
+        if os.name == "nt" and [os.path.normcase(p) for p in parts] != [
+            os.path.normcase(p) for p in canonical_parts
+        ]:
+            raise ContextAccessError("Use canonical long file and directory names, not aliases.")
         if not stat.S_ISREG(info.st_mode) or info.st_nlink > 1:
             raise ContextAccessError("Only regular, single-link files are allowed.")
         if info.st_size > MAX_FILE_BYTES:
             raise ContextAccessError("File exceeds the 1 MB limit.")
-        return target, info
+        return canonical, info
 
     def _read(self, name: str) -> SelectedFile:
         parts = _validated_parts(name)
-        rel = "/".join(parts)
         try:
             target, original_info = self._check_path(parts)
+            rel = target.relative_to(self.root).as_posix()
             flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
             # On POSIX, walk from a directory descriptor with O_NOFOLLOW so a
             # concurrently replaced intermediate symlink is not followed.
@@ -155,9 +217,10 @@ class ContextTools:
                     raise ContextAccessError("File changed or is not an allowed regular file.")
                 data = stream.read(MAX_FILE_BYTES + 1)
                 end_info = os.fstat(stream.fileno())
-            _, final_info = self._check_path(parts)
+            final_path, final_info = self._check_path(parts)
             if (
-                not _same_file(opened_info, final_info)
+                final_path != target
+                or not _same_file(opened_info, final_info)
                 or original_info.st_mtime_ns != end_info.st_mtime_ns
                 or end_info.st_mtime_ns != final_info.st_mtime_ns
                 or end_info.st_size != original_info.st_size
@@ -177,6 +240,8 @@ class ContextTools:
         # Fail closed on any private-key marker, including incomplete blocks.
         if re.search(r"-----BEGIN [^\r\n-]*PRIVATE KEY-----", content, re.I):
             raise ContextAccessError("Private-key material is excluded.")
+        if _SENSITIVE_BLOCK.search(content):
+            raise ContextAccessError("Multiline sensitive configuration values are excluded.")
         clean, count = _redactor().redact_text(content)
         if len(content.splitlines()) != len(clean.splitlines()):
             raise ContextAccessError("Redaction changed line mapping; file is excluded.")
@@ -216,6 +281,8 @@ class ContextTools:
             raise ContextAccessError("Unsupported output format or language.")
         if not isinstance(query, str) or len(query) > MAX_QUERY_CHARS or "\x00" in query:
             raise ContextAccessError("Query exceeds the limit or contains NUL.")
+        if _SENSITIVE_BLOCK.search(query):
+            raise ContextAccessError("Multiline sensitive query values are excluded.")
         query, query_redactions = _redactor().redact_text(query)
         selected = self._read_many(files)
         packed = compile_context_output(

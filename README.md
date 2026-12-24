@@ -88,7 +88,7 @@ network/model calls, credential inspection, or writes. Input limits are 16
 files, 1 MB/file, 2 MB total, 256 KB selected payload, and a 4096-character query. Use slash-separated relative paths. Hidden, sensitive-name,
 unsupported, external, symlink/reparse-point, and hard-linked paths are rejected;
 private-key markers, binary/NUL-containing and invalid UTF-8 content are excluded.
-Known secret patterns are redacted before parsing. This is a defense-in-depth
+Actual resolved path components are checked as well; Windows short-name aliases are rejected. Known secret patterns and common single-line credential assignments/YAML scalars are redacted before parsing; marked multiline sensitive values are rejected. This is a defense-in-depth
 boundary for a trusted, stable local project, not an operating-system sandbox:
 do not configure a home directory, share secrets, or allow hostile concurrent
 modifications. Redaction is incomplete by nature; review inputs before sharing

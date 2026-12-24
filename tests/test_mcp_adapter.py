@@ -87,6 +87,52 @@ class AdapterTests(unittest.TestCase):
         self.assertNotIn(synthetic, json.dumps(result))
         self.assertGreater(result["redaction_count"], 0)
 
+    def test_windows_short_alias(self):
+        if os.name != "nt":
+            self.skipTest("Windows 8.3 aliases only")
+        import ctypes
+
+        self.assertEqual(self.tools.inspect_file("DEMO.PY")["file"].casefold(), "demo.py")
+        with self.assertRaises(ContextAccessError):
+            self.tools.pack_context(["demo.py", "DEMO.PY"])
+
+        found_alias = False
+        for basename in ("ordinary-long-example.py", "password-sensitive-example.py"):
+            original = self.root / basename
+            original.write_text("def sample():\n    return 1\n", encoding="utf-8")
+            buf = ctypes.create_unicode_buffer(32768)
+            length = ctypes.windll.kernel32.GetShortPathNameW(str(original), buf, len(buf))
+            alias = Path(buf.value).name if 0 < length < len(buf) else basename
+            if alias.casefold() == basename.casefold():
+                continue
+            found_alias = True
+            with self.assertRaises(ContextAccessError):
+                self.tools.inspect_file(alias)
+        if not found_alias:
+            self.skipTest("8.3 alias generation is disabled on this volume")
+
+    def test_config_scalar_redaction(self):
+        synthetic = "synthetic-config-secret-123"
+        for name, content in (
+            ("settings.yaml", "password: " + synthetic + "\n"),
+            ("settings.yaml", "clientSecret: '" + synthetic + "'\n"),
+            ("settings.toml", "password = \"" + synthetic + "\"\n"),
+            ("demo.py", "password = \"" + synthetic + "\"\n"),
+        ):
+            with self.subTest(name=name, content=content):
+                (self.root / name).write_text(content, encoding="utf-8")
+                for fmt in ("ir", "json"):
+                    result = self.tools.pack_context([name], format=fmt)
+                    self.assertNotIn(synthetic, json.dumps(result))
+                    self.assertGreater(result["redaction_count"], 0)
+        (self.root / "settings.yaml").write_text(
+            "password: |\n  " + synthetic + "\n", encoding="utf-8"
+        )
+        with self.assertRaises(ContextAccessError):
+            self.tools.pack_context(["settings.yaml"])
+        with self.assertRaises(ContextAccessError):
+            self.tools.pack_context(["demo.py"], query="password: |\n  " + synthetic)
+
     def test_link_rejection(self):
         with tempfile.TemporaryDirectory() as outside:
             external = Path(outside) / "external.py"
